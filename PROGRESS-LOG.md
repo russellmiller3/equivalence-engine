@@ -408,3 +408,61 @@ is ready for the heavier probe costs.
 objection up the ladder); order multiset is known-insufficient at 16 — if the engine
 DOESN'T buy a stronger probe and false-merges the tie-pair, that's the headline, report
 it straight; ×2.0 speedup is honest but unimpressive — don't oversell "parallel."
+
+---
+
+## Entry 7 — 2026-06-11 (day session): v7 — the order-16 wall, passed
+
+**DID:** Built `equivalence-engine-v7.ts`: library extended to ALL 41 group classes of
+order 2..16 (the 14 order-16 classes via mechanical constructors: cyclic products,
+dihedral D8, dicyclic Q16, two cyclic-by-cyclic semidirects SD16/M16, Z4⋊Z4, V4⋊C4,
+D4×Z2, Q8×Z2, and the Pauli group D4∘C4 built as a central-product quotient). Added:
+- full group-axiom audit on every constructed table (constructor bugs die at build);
+- a real isomorphism BACKTRACKING ORACLE (generator-image search) used only to
+  adjudicate residual ties — "genuinely hard tie" vs "constructor accidentally built
+  the same group twice";
+- two stronger probes: powerMap (squaring fingerprint, cost 4) and abelianization
+  (quotient by commutator subgroup + abelian order-multiset, cost 5 — complete
+  invariant for the abelian quotient ★);
+- three-phase experiment: (1) old v6 kit alone, let it fail in public; (2) full menu,
+  watch what the adaptive engine buys; (3) 200-seed parallel sweep (v6 worker pool).
+
+**RESULT (real run, 2026-06-11):**
+- PHASE 1 — old kit FAILS at order 16, exactly as literature predicts: 39 clusters
+  (truth 41), 8 false-merge pairs, TWO genuinely hard ties left standing:
+  {Z4⋊Z4 vs Q8×Z2} and {V4⋊C4 vs Pauli D4∘C4}. Iso-oracle confirms both pairs
+  genuinely non-isomorphic (so: hard ties, not constructor bugs). Note: the queue's
+  "famous tie" (Z8×Z2 vs M16) never threatened — the cost-1 abelian probe splits it;
+  the REAL walls were these two nonabelian pairs that tie on ALL FIVE old probes.
+- PHASE 2 — full menu: engine bought size → abelian → orderMultiset → ABELIANIZATION
+  (cost 10 of 18) and recovered ALL 41 classes exactly, zero false merges. It never
+  purchased conjClasses, centerSize, or powerMap — the squaring fingerprint we wrote
+  turned out to be USELESS for these ties (hand-check agrees: both hard pairs share
+  the (order, order-of-square) multiset) and the engine correctly refused to pay for it.
+- PHASE 3 — 200/200 PRNG line-ups exact, zero false merges in all 200, probe order
+  identical every seed, serial ≡ parallel asserted, ×1.5 wall-clock on 7 workers.
+
+**LEARNED:**
+- The engine's probe ECONOMY is now demonstrably non-trivial: given two new expensive
+  probes, it bought the one that resolves both walls and skipped the one that resolves
+  neither. That's the adaptive selector doing real work, not decoration.
+- Writing a probe ≠ value: powerMap was a plausible-sounding invariant that buys
+  nothing here. Good honest artifact — keep it in the menu as a decoy the engine
+  correctly ignores.
+- The iso-oracle pattern (cheap-probe conjecture, expensive certified adjudication
+  on demand) is exactly the branch-and-bound shape the whole project argues for —
+  at order 16 the oracle is affordable, at scale it's the thing you're avoiding.
+
+**CURRENT RUNG: 4, tally 7/7 trial classes (G1-G4, v6 phase-1+sweep, v7 phases 1-3).**
+Order ≤16 groups are now SOLID including the known-hard order-16 walls. Next ladder
+objection: probes and constructors still authored by us; casts beyond groups (knots,
+sequences at scale) still small.
+
+**NEXT:** sync the Lab HTML scoreboard with v6+v7 results (queue item), then
+OEIS-prefix null model for sequence confidence (needs web fetch, flag source).
+
+**OPEN RISKS / honesty flags:** abelianization is a STRONG probe but not complete —
+known pairs exist at higher orders that tie on everything we own (e.g. order 27+
+exponent-p groups, order 64 families); do NOT claim "groups solved." The iso-oracle
+backtracking is exponential in general — fine at 16, not a scale plan. Probe costs
+remain demo numbers.
