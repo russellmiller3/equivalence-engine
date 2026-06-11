@@ -95,3 +95,66 @@ Fib-vs-Lucas growth-rate false merge killed by first-terms). Run with node, reco
   keep the two in sync if engine logic changes.
 - All Lab numbers inherit Session-0 caveats (hand-assigned proof costs; soundness checkable
   only because ground truth was planted).
+
+---
+
+## 2026-06-11 — Session 1, entry 2: CROSS-DOMAIN ENGINE v2 — RUNG 2 REACHED
+
+**DID:**
+- Built `equivalence-engine-v2.ts`: domains = graphs + finite groups (multiplication tables)
+  + modular-arithmetic tables (groups in costume) + integer sequences. THE BRIDGE: every group
+  exposes a canonical Cayley-graph "skeleton" (over the lex-first minimal generating set after
+  order-sorting elements); graph probes apply to graphs directly and to groups via the skeleton.
+- Introduced TYPED conjectures: equivalence is RELATIVE TO A PROBE SUITE. Skeleton-suite
+  clusters = "same skeleton" claims; +group-local probes = "same group" claims. The scoring
+  respects both granularities.
+- Seeded 3 traps with planted ground truth: Z4-vs-V4 (same square skeleton), S3-vs-Z6 (same
+  hexagon skeleton — S3's canonical generators are two transpositions), Fib-vs-Lucas (identical
+  growth ratio 1.618 AND identical recurrence [1,1]).
+
+**RESULT (real run output, node, 2026-06-11):**
+- **CROSS-DOMAIN DREAM DEMO WORKS:** {pentagon graph, pentagon relabeled, Z5, Z5 scrambled,
+  clock-mod-5} formed ONE cluster; {hexagon graph, Z6, S3, S3 scrambled} another — the engine
+  was never told graphs and groups correspond. BRIDGE VALIDATION: skeleton-spectrum as the
+  ONLY probe (no size) reproduces the same clusters → the merge is held by structure, not count.
+- Skeleton-only at finest granularity: 13 false-merged pairs (4 genuinely-wrong group pairs:
+  S3-Z6 x2 + Z4-V4 x2; the other 9 are typed graph-vs-group pairs, distinct by design at this
+  granularity). Adding group probes: abelian (cost 1) killed S3-Z6; orderMultiset (cost 2)
+  killed Z4-V4. Final: PURE, 6/6 true pairs, total probe cost 4. conjClasses + expensive
+  skeleton probes never needed.
+- S3 standard + S3 scrambled landed TOGETHER → the canonical-skeleton choice survived label
+  scrambling (no false split) on this cast.
+- Sequences, smart: first3 → first10, cost 3, PURE, 5/5 true pairs ({Catalan x3 presentations}
+  {Fib x2} {powers-of-2 x2} singled Lucas/Motzkin/factorial). 55% proof effort saved.
+- **THE PENCIL, quantified:** naive prestige-probe engine (growthRatio + recurrence only):
+  growthRatio merged {Fib, Fib-Binet, Lucas}; recurrence could not split it (both ord2:[1,1])
+  → engine stopped UNSOUND with 2 false merges while reporting BIGGER savings (64% vs 55%).
+  Two independent expensive probes agreeing was still a pencil; the 1-unit first-terms probe
+  is what kills it. "Cheap-looking is not safe" now has numbers.
+
+**LEARNED:**
+- "Equivalence relative to a probe suite" (typed/graded conjectures) fell out of the
+  applicability-mask mechanics and feels conceptually RIGHT: the engine separates graphs from
+  groups at finest granularity (abelian=n/a splits domains) while asserting their skeleton
+  equivalence — exactly the honest shape of a functor-mediated claim. ✦-leaning (the framing;
+  the ingredients are standard).
+- The adaptive engine's stop-audit doubles as evidence: probes with zero gain CONFIRM clusters
+  (they were auditioned and split nothing) — "survived N probes" is the raw material for the
+  Rung-3 confidence calibration.
+- Honest wart: cross-domain truth labels are a modeling choice (graph C5 "equals" Z5 only via
+  the declared Cayley functor). The engine cannot discover a functor it wasn't given a probe
+  for — it discovers WHICH objects collide under the declared dictionary. Say it this way, always.
+
+**CURRENT RUNG: 2 — reached and solid** (cross-domain clusters + measured traps + scrambling
+survival). Rung 3 (calibrated confidence) is next.
+
+**NEXT:** v3 = MDL-style confidence per cluster (turn "survived k probes of total cost c,
+split-power s" into explicit betting odds), so every conjectured equivalence ships with a
+number. Then directed reduction graph (quasi-metric).
+
+**OPEN RISKS / honesty flags:**
+- Casts are tiny (12 + 10 objects) and traps were author-designed — passing them is necessary,
+  not sufficient. Rung 4 (rediscovering equivalences NOT designed by us) is the real test.
+- Canonical-skeleton generating-set choice has measured tie-risk for wilder groups (fine here;
+  multiset-over-all-min-gen-sets is the costlier fix if a false split ever appears).
+- Proof costs still hand-assigned; savings percentages are demo-grade.
