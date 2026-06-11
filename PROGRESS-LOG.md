@@ -510,3 +510,48 @@ bits are a LOWER bound on surprise, conservative direction, but say it every tim
 Census is point-in-time. Band thresholds (8/12 bits) remain demo numbers. WebFetch
 tool was 403-blocked by oeis.org; counts came via curl with an identified UA —
 rate-limited politely, source URLs in the file header.
+
+---
+
+## Entry 9 — 2026-06-11 (day session): v9 — census-driven confidence, the loop closes
+
+**DID:** Replaced v8's hardcoded counts with a DATA-DRIVEN pipeline (the "best version"
+of the null model, not the slice):
+- `oeis-census-fetch.mjs` — general, resumable census maintainer: reads
+  `oeis-census.json`, fetches ONLY missing runs (CLI `--prefix` or the engine's gap
+  file), checkpoint-writes after EVERY row, 700ms polite spacing, identified UA.
+- `equivalence-engine-v9.ts` — confidence module wired to the census file. Prices the
+  OBSERVED agreement (the run the applied probes actually pinned down — price what you
+  saw, not what members share unobserved). No census row → LOUD uniform fallback +
+  run appended to `wanted-prefixes.json`. The loop closes mechanically:
+  engine (records gaps) → fetcher (fills gaps) → engine (census-backed).
+- `oeis-census.json` committed as data (10 runs + total, fetched 2026-06-11).
+
+**RESULT (real two-pass run):**
+- Pass 1: 5 clusters priced, 2 honest fallbacks, gaps recorded. Fetcher filled both
+  (1,2,3,5,8 → 756 wearers; 1,2,5,14,42,132 → 50). Pass 2: 0 fallbacks.
+- v3's honest-fail revisited at the SAME probe budget: trap {moser,pow2} 8.7 bits
+  (bait = 1-in-403 run) vs family {catalan pair} 11.9 bits — ×10 odds apart where
+  uniform digits saw ×6. STILL TRUE and reported: at 5 observed terms the trap is
+  not WEAK-banded; the census prices it honestly, it does not rescue it.
+- New over-claim caught: the Catalan 6-term run scored 20.6 bits under uniform
+  digits ("astronomical") but 50 named sequences wear it — 13.0 real bits. The
+  naive null over-claimed by ~200×. Conversely fib's modest 1,2,3,5,8 (756 wearers)
+  scored almost identically under both nulls — the models disagree exactly where
+  patterns are structured-but-common.
+
+**LEARNED:** "price what you observed" is the right confidence contract — the
+member sequences share 8 terms, but if probes only bought 5, the cluster's
+evidence is the 5-term run's rarity. And the gap-file loop means the census grows
+exactly as fast as the engine's appetite, no curation.
+
+**CURRENT RUNG: 4 (tooling consolidation).** Sequence confidence is now end-to-end
+honest: empirical null, observed-evidence pricing, loud fallbacks, data committed.
+
+**NEXT:** the last ladder objection — casts we didn't author at all: knot tables
+(crossing number, determinant, Jones coefficients as probes), then order-27/64 walls.
+
+**OPEN RISKS / honesty flags:** same census caveats as entry 8 (subsequence counts =
+conservative lower bound; point-in-time). Band thresholds still demo numbers. The
+fetcher trusts OEIS's "Showing ... of N" line — format change breaks it (it throws
+loudly rather than guessing).
