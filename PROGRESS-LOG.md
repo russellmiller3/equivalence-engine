@@ -271,3 +271,43 @@ HTML) for morning review.
 - Gauntlet casts still authored by us (the EQUIVALENCES are nature's, the LINE-UP is ours).
   Auto-ingest from machine-readable libraries (small-groups tables, OEIS-as-null) is the
   structural fix.
+
+---
+
+## 2026-06-11 — Session 1, entry 5: GAUNTLET RELIABILITY ROUND — TALLY 5/5
+
+**DID:** Built `equivalence-engine-v5.ts`, three more gauntlet verdicts:
+- G3: all five groups of order 12 (Z12, Z6xZ2, A4 built by parity-filtering all 24
+  permutations, D6 by generator closure, Dic3 from the dicyclic presentation a^6=1,
+  b^2=a^3, bab^-1=a^-1), scrambled twice each.
+- G4-fine: Fibonacci family in costume — domino tilings, compositions into 1s/2s
+  (DFS leaves), bitstrings-with-no-adjacent-1s (FULL enumeration + filter — counts the
+  SHIFTED F(n+2)), vs Lucas/Pell/Padovan/powers-of-2 decoys.
+- G4-coarse: same cast, shift-invariant probes only (recurrence signature, growth ratio)
+  = the "same dynamics" granularity.
+
+**RESULT (real run, node, 2026-06-11): 3/3 HITS — running gauntlet tally 5/5.**
+- G3 HIT: abelian (1) + orderMultiset (3). D6-vs-Dic3 agreed on abelian(no)/conjClasses(6)/
+  centerSize(2) — orderMultiset split them exactly as mathematics requires
+  (1.2.2.2.2.2.2.2.3.3.6.6 vs 1.2.3.3.4.4.4.4.4.4.6.6).
+- G4-fine HIT at cost 1 (first3): {TILE,COMP} merged; STR11 (the F(n+2) shift) correctly
+  KEPT SEPARATE — same family, different sequence, and the engine respected that.
+- G4-coarse HIT at cost 3 (growthRatio alone): {TILE,COMP,STR11,LUC} reunited — Lucas
+  genuinely belongs (same recurrence, different seed). The typed-granularity machinery
+  from v2 (equivalence RELATIVE TO A PROBE SUITE) is now demonstrably load-bearing:
+  one cast, two granularities, both verdicts exact.
+
+**LEARNED:**
+- The offset/indexing problem (same family, shifted convention) is a REAL failure mode for
+  naive term-matching — and the engine's two-granularity answer is the honest fix: "not the
+  same sequence; same dynamics." This is the pattern open-problem work would need.
+- The near-trap pattern is now confirmed at two group orders: cheap "sophisticated" probes
+  (conjugacy classes, center) tie; the order multiset is the workhorse. Engine bought it
+  only when needed, both times.
+
+**CURRENT RUNG: 4, tally 5/5.** Good enough to call the first reliability bar met for
+SMALL casts. NOT yet: bigger orders (16 has 14 groups), auto-ingested line-ups,
+adversarial decoys at scale. Rung 5 remains gated on Russell.
+
+**NEXT:** surface results visually in the Lab page (gauntlet scoreboard + cross-domain
+bridge + reduction plan), refresh HANDOFF.md, leave the morning summary.
