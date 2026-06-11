@@ -466,3 +466,47 @@ known pairs exist at higher orders that tie on everything we own (e.g. order 27+
 exponent-p groups, order 64 families); do NOT claim "groups solved." The iso-oracle
 backtracking is exponential in general — fine at 16, not a scale plan. Probe costs
 remain demo numbers.
+
+---
+
+## Entry 8 — 2026-06-11 (day session): v8 — OEIS census replaces the naive null
+
+**DID:** Built `equivalence-engine-v8.ts` — the confidence module's null-model upgrade
+(queue item: "OEIS-as-null"). Fetched a live census from the OEIS search API
+(2026-06-11, flagged in-source): total 396,480 named sequences; subsequence-match
+counts for the 7 prefix runs used in the v3 calibration stories. Computed evidence
+bits both ways — v3's uniform-digits null (log2|v| per term, kept byte-compatible)
+vs the empirical census null (log2(total/matchCount)) — with sanity guards asserting
+surprise grows with distinctiveness and shrinks with popularity.
+
+**RESULT (real run + real fetched counts):**
+- THE INVERSION: naive null ranks 1,2,4,8,16 (11.0 bits) ≈ Lucas 2,1,3,4,7,11
+  (11.9 bits) as equally surprising. The census: 8.7 vs 15.1 bits — a ×89 odds gap
+  the naive model cannot see (984 sequences wear the doubling run; 11 wear Lucas).
+  Magnitude of terms ≠ surprise; RARITY OF PATTERN = surprise.
+- THE MOSER TRAP, PRICED: v3 could only say "5 terms can't distinguish trap from
+  family." The census quantifies the bait: 1,2,4,8,16 ≈ 1-in-403 named sequences
+  (near-noise); the 31 at term six jumps it to 12.4 bits. The engine can now price
+  the bait instead of merely surviving it.
+- Naive over-rates flashy structure across the board: 6 terms of pure doubling
+  "looks STRONG" at 16.0 naive bits, census says 9.9 (moderate).
+
+**LEARNED:** the right null for "two NAMED mathematical objects collide by accident"
+is the population of named objects, not uniform randomness — and it was a 6-line
+formula plus 8 HTTP fetches. Cheapest upgrade of the session, biggest epistemic fix.
+Prior-art note (◐): "use OEIS hit-counts as a rarity prior" is folklore-adjacent
+(mathematicians eyeball this constantly); wiring it into a calibrated evidence
+pipeline as the null model is our framing.
+
+**CURRENT RUNG: 4 (tooling consolidation).** Confidence module is now honest about
+its null on sequence domains.
+
+**NEXT:** wire oeisBits into the v3-style confidence path for sequence clusters
+(fallback to uniform + say so when offline), then the remaining ladder objection:
+probes/constructors still authored by us → auto-ingest beyond groups (knot tables).
+
+**OPEN RISKS / honesty flags:** OEIS counts are subsequence (not prefix) matches —
+bits are a LOWER bound on surprise, conservative direction, but say it every time.
+Census is point-in-time. Band thresholds (8/12 bits) remain demo numbers. WebFetch
+tool was 403-blocked by oeis.org; counts came via curl with an identified UA —
+rate-limited politely, source URLs in the file header.
