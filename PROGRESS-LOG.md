@@ -211,3 +211,63 @@ combinatorial families and see who collides) + group-isomorphism rediscovery, ne
 - valueBits null model (uniform digits) overstates surprise for small/structured values — do not
   quote valueBits as betting odds to anyone until the null is upgraded.
 - Bands (3/8 bits) are author-chosen round numbers, not fitted to anything. Cosmetic until Rung 4.
+
+---
+
+## 2026-06-11 — Session 1, entry 4: RUNG 4 GAUNTLET 2/2 HITS + honest proof economics
+
+**DID:**
+- Built `equivalence-engine-v4.ts` with two additions:
+  (1) DIRECTED REDUCTION GRAPH: proof transfer between costumes now has explicit ASYMMETRIC
+  cost (quasi-metric). Optimal plan = exact minimum-cost arborescence (root proved from
+  scratch, reductions fan out). Replaces the old "prove cheapest, rest fall out FREE" claim.
+  (2) THE CREDIBILITY GAUNTLET — rediscovery tests where the equivalences are mathematics'
+  own, not seeded: G1 = five INDEPENDENT enumerators of real combinatorial objects (Dyck DFS,
+  binary-tree recursion, polygon triangulations, non-crossing matchings, 123-avoiding perms
+  via Heap's-algorithm brute filter) among 5 natural decoys, including BELL — which agrees
+  with Catalan on four terms (1,1,2,5,15-vs-14) by mathematical accident, not authorship.
+  G2 = all five groups of order 8 (Z8, Z4xZ2, Z2^3, D4, Q8) as scrambled tables, two
+  scrambles each; D4-vs-Q8 agree on abelian/conjClasses/centerSize.
+
+**RESULT (real run, node, 2026-06-11): HIT RATE 2/2.**
+- G1 HIT: one probe (first6, cost 2) clustered exactly {DYCK,TREE,TRIA,MATCH,AV123} and
+  excluded every decoy. Confidence: 8.86 empirical bits across 5 survived probes,
+  valueBits 40.8. Bell's 4-term near-miss correctly rejected. The engine was never told
+  the Catalan bijection theorem; it recovered the family mechanically.
+- G2 HIT: abelian (1) then orderMultiset (3) -> the five isomorphism classes exactly,
+  scrambles paired. D4-vs-Q8 split precisely where mathematics requires
+  (1.2.2.2.2.2.4.4 vs 1.2.4.4.4.4.4.4).
+- REDUCTION GRAPH: honest plan = prove TREE (cost 6) + 4 textbook reductions = 14 total,
+  vs 36 brute, vs the old free-transfer claim of "4". And the optimal ROOT FLIPPED:
+  cheapest-to-prove member (DYCK) is NOT the right root once asymmetric transfer costs
+  count — TREE (the bijection hub) is. "Prove the cheapest member" is now refined to
+  "prove the member with the cheapest reduction fan-out" — measurably different.
+
+**LEARNED / kill-checks:**
+- What G1 honestly shows: the PIPELINE (enumerate -> probe -> cluster -> calibrate)
+  mechanically recovers a textbook bijection family it was not told, cheaply, while
+  rejecting a natural 4-term impostor. It does NOT show new mathematics — Catalan
+  bijections are classical (Stanley catalogs 200+). The claim to make: the loop works
+  end-to-end on real material. The claim NOT to make: discovery.
+- Enumerator independence caveat: TREE/TRIA/MATCH share recursion shape (the bijection
+  exists, so their natural recursions match); DYCK (path DFS) and AV123 (permutation
+  filter) are algorithmically independent witnesses. Cluster rests on >=3 genuinely
+  different computations.
+- Reduction costs are hand-assigned demo numbers. The root-flip phenomenon is real
+  (arborescence math), but WHICH root wins on real theorems needs real cost estimates —
+  the honest next step is cost = verification effort of the actual bijection proof.
+
+**CURRENT RUNG: 4 — first pass through the gauntlet, 2/2.** "Reliably" needs more trials
+(more families, bigger casts, adversarial decoys) before any Rung-5 move. Rung 5 stays
+GATED on Russell's review regardless (standing guardrail).
+
+**NEXT:** widen the gauntlet (groups of order 12 incl. A4/D6/dicyclic; Fibonacci-family;
+more decoys), then surface everything visually (cross-domain + gauntlet panels in the Lab
+HTML) for morning review.
+
+**OPEN RISKS / honesty flags:**
+- 2/2 is a pass, not "reliability." Do not summarize this as "the gauntlet is passed" to
+  anyone outside the lab notebook without N>=5 trials.
+- Gauntlet casts still authored by us (the EQUIVALENCES are nature's, the LINE-UP is ours).
+  Auto-ingest from machine-readable libraries (small-groups tables, OEIS-as-null) is the
+  structural fix.
