@@ -4,11 +4,17 @@ Source: HANDOFF.md + PROGRESS-LOG.md (entries 1-5)
 North star: equivalence engine → reliable Rung 4 at scale → Rung 5 (gated on Russell)
 
 ## In-flight (finish first)
-1. **Sync Lab HTML claims with new results (v6 200/200 + v7 order-16 wall)** [risk L · impact M].
+(none — queue drained 2026-06-11 day session; all four items shipped to local main)
 
 ## Up next (ranked: DE-RISK first, then MAX IMPACT)
-2. **OEIS-as-null for sequence confidence** [risk M · impact M] — prefix-frequency null
-   model replaces uniform-digits valueBits. Needs web fetch; do in-session, flag source.
+1. **Wire oeisBits into the v3 confidence path** [risk L · impact M] — sequence clusters
+   use the census null when a row exists, fall back to uniform + say so offline (v8 has
+   the formula and the fetched counts).
+2. **Auto-ingest beyond groups: knot tables** [risk M · impact H] — the remaining ladder
+   objection is "constructors/probes are still yours." Rolfsen/KnotInfo-style invariant
+   tables (crossing number, determinant, Jones coefficients) as a cast we didn't author.
+3. **Order 27 / order 64 walls** [risk M · impact M] — known pairs that tie on everything
+   we own incl. abelianization; the next honest-fail-then-stronger-probe cycle.
 
 ## Done this session
 - Lab HTML (entry 1) · cross-domain v2 (entry 2) · confidence v3 (entry 3)
@@ -17,6 +23,9 @@ North star: equivalence engine → reliable Rung 4 at scale → Rung 5 (gated on
   **(serial≡parallel asserted, ×2.0 wall-clock); merged to local main 2026-06-11**
 - **v7 order-16 wall (entry 7): old kit fails honestly (2 hard ties, iso-oracle certified),**
   **engine buys abelianization once, 41/41 classes, 200/200 seeds; merged to local main**
+- **Lab HTML scoreboard synced: G5+G6 cards, fine print now 7/7 with surviving objections**
+- **v8 OEIS census null (entry 8): ×89 odds inversion vs naive null, Moser bait priced;**
+  **live counts fetched 2026-06-11, flagged in-source; merged to local main**
 
 ## Blocked on Russell (skip until unblocked)
 - Rung 5 (open problems) — standing guardrail: gated on his review of gauntlet results.
