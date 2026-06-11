@@ -154,6 +154,7 @@ Keep the engine's validated results in `equivalence-engine.ts` footer in sync. I
 - **`equivalence-engine-v3.ts`** *(2026-06-11)* — CONFIDENCE (Rung 3): evidence bits per cluster (empirical + MDL valueBits); graph calibration separates true-vs-false; Moser circle-regions budget-tie documented as an honest fail.
 - **`equivalence-engine-v4.ts`** *(2026-06-11)* — DIRECTED REDUCTION GRAPH (quasi-metric arborescence planning; root flips under asymmetric costs) + GAUNTLET trials G1 (Catalan family) and G2 (order-8 groups). Both HIT.
 - **`equivalence-engine-v5.ts`** *(2026-06-11)* — GAUNTLET reliability round: G3 (order-12 groups), G4-fine/G4-coarse (Fibonacci family + offset lesson). All HIT; running tally 5/5.
+- **`equivalence-engine-v6.ts`** *(2026-06-11, day)* — AUTO-GENERATED PARALLEL GAUNTLET: all 27 group classes of order 2..15 from mechanical constructors, PRNG scrambles, worker-pool parallelism (signature columns within a run + 200-seed sweep across trials, serial≡parallel asserted). 200/200 exact, zero false merges. Runs via plain `node` (Node 24 type-stripping; no parameter-property syntax).
 - **`.claude/serve.mjs` + `.claude/launch.json`** — static preview server (port 8123) used for screenshot verification of the HTML pages.
 - The folder is now a LOCAL git repo (no remote, never pushed). Work pattern: feature branch → commit → merge to main → delete branch. History is the audit trail.
 - **`Miller's Conjecture v4 - Unified Framework.md`** — parent (principles). Reference/history.
