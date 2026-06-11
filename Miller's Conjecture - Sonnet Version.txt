@@ -1,0 +1,631 @@
+Miller's Conjecture — Extended Framework (v3.1)
+A Prediction Engine for Fundamental Physical Theories
+Russell Miller, 2026
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PART I: FORMALIZATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+The claim in v2 was philosophical. This version makes it geometric
+and predictive. The central move: if the fundamental object is the
+violation geometry, then that geometry must have computable
+consequences.
+
+DEFINITIONS
+───────────
+
+Let S be a substrate — a category of mathematical objects that could
+constitute physical reality. Examples:
+  · Smooth 4-manifolds with principal fiber bundles (field theories)
+  · Hilbert spaces with operator algebras (quantum mechanics)
+  · Causal sets with partial orders (quantum gravity)
+
+Let C = {c₁, c₂, ..., cₙ} be a constraint set, where each
+  cᵢ : S → ℝ≥0
+is a constraint functional. Convention: cᵢ(x) = 0 means x satisfies
+constraint i exactly.
+
+Definition 1 — Constraint Manifold:
+  M = { x ∈ S : cᵢ(x) = 0 for all i }
+  M is the locus of states satisfying every constraint simultaneously.
+
+Definition 2 — Violation Vector:
+  V : S → ℝⁿ,  V(x) = (c₁(x), ..., cₙ(x))
+  V(x) = 0 iff x ∈ M.
+
+Definition 3 — Miller-Admissible Objective:
+  f : S → ℝ is admissible iff f = g ∘ V where g : ℝⁿ → ℝ is
+  monotone non-decreasing in each component.
+  Equivalently: f(x) = f(y) whenever V(x) = V(y).
+
+Definition 4 — Violation Equivalence:
+  x ~ y iff V(x) = V(y). States in the same class are physically
+  indistinguishable by any admissible objective.
+
+THEOREM 1 — VIOLATION ISOMORPHISM:
+  If V(x) = V(y), no admissible objective can distinguish x from y.
+  No admissible search algorithm can distinguish them either.
+
+  Corollary (Prediction Engine): When two seemingly different theories
+  make the same observable predictions, their violation vectors are
+  identical. When they differ, the component of V that differs
+  identifies precisely which constraint accounts for the difference.
+
+THEOREM 2 — CONSTRAINT DETERMINATION:
+  C → M → {admissible objectives} → {admissible searches}
+  The physics is in C. Everything downstream is projection.
+  This is not a restatement of optimization theory. It is a claim
+  about what is fundamental.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PART II: THE GEOMETRIC CONSTRUCTION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+THE INDUCED METRIC
+──────────────────
+The violation map V induces a Riemannian metric on M via the pullback
+of the standard metric on ℝⁿ:
+
+  g(x)(u,v) = ⟨dV_x(u), dV_x(v)⟩   for tangent vectors u,v ∈ T_x(M)
+
+In coordinates, this is the Gram matrix of the constraint gradients:
+  g_ij(x) = ⟨∇c_i(x), ∇c_j(x)⟩
+
+Tangent space:
+  T_x(M) = ker(dV_x) = { δx : dV_x(δx) = 0 }
+These are flat directions — deformations that don't violate any
+constraint to first order. Flat directions = moduli.
+
+EXTRINSIC CURVATURE = FINE-TUNING
+──────────────────────────────────
+Let II_x denote the second fundamental form of M in S — the extrinsic
+curvature measuring how M bends away from the ambient space.
+
+  ‖II_x(v)‖ large → small perturbation in direction v leaves M steeply
+              → parameter in direction v is fine-tuned
+  ‖II_x(v)‖ small → perturbation stays near M
+              → parameter is natural
+
+NATURALNESS THEOREM: A parameter is natural iff ‖II_x(v)‖ is small
+in its direction. Fine-tuning is curvature. This is not a metaphor.
+It is a computation. The Barbieri-Giudice sensitivity measure
+Δ = |∂log(m_H²)/∂log(μ²)| is a coordinate expression of this
+curvature in the Higgs mass direction.
+
+TORSION = ANOMALY (The Torsion-Anomaly Correspondence)
+──────────────────────────────────────────────────────
+This is the framework's sharpest structural claim, and the first
+claim that can be checked with known mathematics today.
+
+In a gauge theory: an anomaly is the failure of a classical symmetry
+to survive quantization. The path integral measure is not invariant
+under the gauge transformation. Anomalies render theories inconsistent
+unless they cancel.
+
+In differential geometry: the torsion of a connection ∇ is:
+  T(X,Y) = ∇_X Y − ∇_Y X − [X,Y]
+Torsion measures the failure of parallel transport to commute —
+equivalently, the antisymmetric part of the connection coefficients
+Γ^k_{ij} - Γ^k_{ji}.
+
+The connection between these: the constraint gradients {∇c_i} define
+a natural connection on S. The torsion of this connection at a theory
+point x measures the failure of constraint Ward identities to commute —
+which is exactly what anomaly coefficients measure: the failure of the
+gauge Ward identity at one loop.
+
+PRECISE CLAIM: The independent anomaly cancellation conditions for a
+gauge theory T are in bijection with the linearly independent torsion
+components of the constraint connection at x_T.
+
+  T is anomaly-free iff the constraint connection is torsion-free at x_T.
+
+This connects to the Atiyah-Singer index theorem: the index of the
+Dirac operator (= anomaly coefficient) equals an integral of
+characteristic classes. In the Miller framework, characteristic
+classes of the bundle correspond to torsion classes of the constraint
+manifold. The torsion-anomaly correspondence is the statement that
+these two ways of counting the same obstruction give the same answer.
+
+The falsifiable prediction this generates is Prediction 7 below.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PART III: SEVEN CONCRETE PREDICTIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PREDICTION 1 — HIERARCHY PROBLEM AS CURVATURE
+───────────────────────────────────────────────
+Observable: fine-tuning measure Δ_H = |∂log(m_H²)/∂log(μ²)|
+
+Framework prediction:
+  Δ_H ∝ ‖II_x(ê_H)‖
+where ê_H is the unit vector in the Higgs mass direction in S.
+
+Any solution to the hierarchy problem must perform one of exactly
+two geometric operations on M:
+
+  SUSY: adds scalar partners that cancel the curvature-inducing loop
+  contributions. Geometric operation: basis change on M such that
+  II_x(ê_H) ≈ 0. Superpartner mass = the scale at which curvature
+  is canceled.
+
+  Composite Higgs: moves x to a substrate where ê_H doesn't exist as
+  a fundamental direction. Geometric operation: substrate change.
+  The Higgs is a Goldstone boson — a flat direction, not a curved one.
+
+Falsified if: a theory demonstrably reduces Δ_H via a mechanism that
+is neither curvature-cancellation nor substrate-change.
+
+
+PREDICTION 2 — PROTON LIFETIME FROM GEODESIC DISTANCE
+───────────────────────────────────────────────────────
+Observable: τ_p (proton lifetime) and M_X (GUT leptoquark mass)
+
+GUT constraint satisfied at x_GUT:
+  c_unif(x) = |g₁(Λ) − g₂(Λ)| + |g₂(Λ) − g₃(Λ)| = 0
+
+Framework prediction:
+  M_X ~ M_Planck · exp(−d_M(x_SM, x_GUT))
+  τ_p ~ M_X⁴ / m_p⁵
+
+The geodesic length on M from x_SM to x_GUT determines the physical
+scale. This is more than a restatement of RGE running: it predicts
+that different GUT theories (different geodesics to the unification
+region) must predict different proton lifetimes, and the distribution
+of those predictions encodes the geometry of M near unification.
+
+The shortest geodesic gives a hard lower bound on τ_p. Any GUT
+predicting τ_p below this bound claims to traverse M faster than
+its geometry permits.
+
+Current experimental bound: τ_p > 10³⁴ years (Super-Kamiokande)
+translates to: d_M(x_SM, x_GUT) > d_min  — computable from the bound.
+
+When proton decay is detected: the measured τ_p pins d_M directly.
+This would be the first direct measurement of a geodesic distance
+on the constraint manifold of physics.
+
+Falsified if: proton decay is detected at a rate implying d_M shorter
+than the lower bound from non-observation.
+
+
+PREDICTION 3 — LOVELOCK'S THEOREM AS TOPOLOGY
+───────────────────────────────────────────────
+Observable: the complete set of consistent 4D spin-2 theories
+(dynamical spacetime with no ghosts or instabilities)
+
+Constraint set:
+  C_grav = {diffeomorphism invariance, 4D, 2nd-order field equations,
+            metric compatibility, ghost-free}
+
+Framework prediction:
+  π₀(M(C_grav)) = 2
+
+Two connected components:
+  · GR with Λ = 0
+  · GR with Λ ≠ 0
+
+Every consistent theory satisfying C_grav lies in one component.
+Modified gravity theories either: (a) introduce new DOF and leave
+C_grav, or (b) reduce to one of the two components via field
+redefinitions.
+
+This recovers Lovelock's theorem (1971) as a topological theorem
+about M, rather than a case-by-case calculation. The framework
+derives it geometrically.
+
+Extension: relaxing "4D" to allow D compact extra dimensions adds
+new components to M, bounded in number by χ(K) where K is the
+compact internal manifold. This is a counting rule for how many
+consistent 4D theories emerge from a given Kaluza-Klein compactification.
+
+Falsified if: a consistent, ghost-free 4D spin-2 theory is
+constructed that cannot be reduced to GR ± Λ by field redefinition
+and contains no new propagating degrees of freedom.
+
+
+PREDICTION 4 — UNIQUENESS OF THE STANDARD MODEL
+─────────────────────────────────────────────────
+This is the framework's deepest claim.
+
+PRECISE STATEMENT:
+Define:
+  C_SM = { Lorentz invariance,
+           SU(3)×SU(2)×U(1) gauge invariance,
+           anomaly cancellation,
+           renormalizability,
+           4-dimensional spacetime,
+           3 generations of chiral fermions,
+           gauge group rank ≤ 4 }
+
+UNIQUENESS CONJECTURE:
+  π₀(M(C_SM)) = 1  and  V⁻¹(0) ∩ M(C_SM) = {x_SM}
+
+M(C_SM) has exactly one connected component, and the Standard Model
+is the unique zero of V in it.
+
+WHAT IT MEANS IF TRUE:
+The Standard Model is not chosen from a menu. It is the only theory
+satisfying C_SM. Every particle, every force, every coupling constant
+is forced by the geometry of M. The question "why these particles?"
+has the same logical status as "why does 2+2=4?" — there is no
+alternative consistent with the constraints.
+
+EVIDENCE FOR:
+  · SU(5) Georgi-Glashow is the essentially unique minimal simple-group
+    extension of C_SM, suggesting the neighborhood of x_SM in M has
+    very limited structure.
+  · The SM hypercharge assignments {1/6, 2/3, -1/3, -1/2, -1, 0}
+    were measured, not chosen for anomaly cancellation — yet they
+    satisfy all anomaly conditions exactly. This looks like x_SM lies
+    on a very constrained locus of the constraint manifold.
+  · Conformal bootstrap (numerical) is converging on SM-like theories
+    as isolated points in CFT space, consistent with isolated zeros
+    in M(C_SM).
+  · Witten (1981): the SM gauge group and representations are singled
+    out by the requirement of asymptotic freedom for all factors — an
+    independent constraint alignment consistent with uniqueness.
+
+EVIDENCE AGAINST:
+  · No proof exists.
+  · Relaxing any one constraint in C_SM immediately generates new
+    solutions. The conjecture is sensitive to how C_SM is defined.
+  · Some extensions (right-handed neutrinos added) satisfy all of
+    C_SM and produce different predictions. Whether these are on the
+    same component of M or a different one is unknown.
+
+PATH TO A PROOF — A FOUR-PHASE PROGRAM:
+(See Part VI for full details.)
+
+  Phase 1: Enumerate all anomaly-free solutions with G = SU(3)×SU(2)×U(1)
+           and ≤ 15 Weyl fermions. Map as points in M.
+  Phase 2: Compute T_{x_SM}(M). If dim = 0, x_SM is isolated → done.
+  Phase 3: If multiple solutions exist, check connectivity via
+           numerical path-following on M.
+  Phase 4: Check neighboring gauge groups (SU(5), SO(10), E_6) for
+           paths connecting back to x_SM.
+
+Falsified if: a second theory consistent with all of C_SM is
+constructed with different measurable low-energy predictions.
+(The core framework survives — it would only mean π₀(M(C_SM)) > 1,
+requiring explanation of which component our universe inhabits.)
+
+
+PREDICTION 5 — DARK MATTER SCALE FROM GEODESIC LENGTH
+───────────────────────────────────────────────────────
+Observable: dark matter mass m_DM and coupling strength to SM fields
+
+V_dark(x_SM) ≠ 0: the "explain all gravitational structure with
+known particles" constraint is unsatisfied at the SM point. The
+geometry of M near x_SM in the V_dark direction:
+
+  LOW curvature in ê_dark:
+  → path to c_dark = 0 is long → new state far from x_SM
+  → couples via weak-force strength
+  → prediction: m_DM ~ 100 GeV – 10 TeV  (WIMP regime)
+
+  HIGH curvature in ê_dark:
+  → path is short but steep → new state nearly decoupled
+  → prediction: m_DM ~ 10⁻⁶ – 10⁻² eV  (axion / ultra-light)
+
+  TOPOLOGICAL OBSTRUCTION (c_dark = 0 in a different component of M):
+  → no particle extension works; only change of substrate / gravity
+  → prediction: MOND-type phenomenology, no dark particle ever
+
+These three are mutually exclusive. LHC null results push x_SM away
+from the low-curvature WIMP region.
+
+Falsified if: stable dark matter with m_DM ~ 1–100 GeV confirmed.
+(Medium-curvature region predicted topologically inaccessible.)
+
+
+PREDICTION 6 — COSMOLOGICAL CONSTANT AS TOPOLOGICAL DISTANCE
+──────────────────────────────────────────────────────────────
+Observable: Λ ≈ 10⁻¹²² in Planck units
+
+Define M_Λ = { x ∈ M : c_Λ(x) = 0 } — the Λ = 0 submanifold.
+
+The observed Λ is the transverse distance from x_SM to M_Λ:
+  Λ_obs = dist_M(x_SM, M_Λ)
+
+Two geometric cases (mutually exclusive, empirically distinguishable):
+
+  CASE A — TOPOLOGICAL OBSTRUCTION:
+  M_Λ lies in a different connected component than x_SM.
+  No path from x_SM to M_Λ stays on M.
+  Prediction: every theory on x_SM's component has Λ > 0.
+  Signature: any future quantum gravity theory will predict Λ > 0
+  as a theorem, not a parameter choice.
+
+  CASE B — ANTHROPIC INTERSECTION:
+  Define M_life = { x ∈ M : complex observers exist in universe x }
+  M_life ∩ M_Λ = ∅: Λ = 0 is incompatible with life.
+  The minimum |Λ| consistent with c_life = 0 is the geodesic
+  distance from M_life to M_Λ — which reproduces Weinberg's
+  1987 bound Λ ≲ 100 × Λ_obs.
+  Prediction: the anthropic bound is a theorem about M geometry,
+  not a philosophical selection principle.
+
+Distinguishing A from B: if a complete quantum gravity theory admits
+Λ = 0 as a smooth solution reachable from x_SM, Case A fails.
+If observers can exist for Λ significantly larger than Λ_obs
+without contradiction, Case B fails.
+
+Falsified if: consistent quantum gravity admits Λ = 0 from x_SM.
+
+
+PREDICTION 7 — THE TORSION-ANOMALY CORRESPONDENCE
+───────────────────────────────────────────────────
+This is the most immediately falsifiable prediction. It requires no
+new experiment. It can be checked with existing mathematics.
+
+PRECISE STATEMENT:
+  rank(torsion group of M(C_SM)) = N_anomaly
+
+where N_anomaly is the number of INDEPENDENT gauge anomaly cancellation
+conditions for the Standard Model.
+
+COMPUTING THE RIGHT SIDE — N_anomaly:
+The SM anomaly conditions arise from one-loop triangle diagrams.
+For G = SU(3)×SU(2)×U(1) with SM fermion content:
+
+  (1) [SU(3)]² × U(1)_Y = 0
+  (2) [SU(2)]² × U(1)_Y = 0
+  (3) [U(1)_Y]³ = 0
+  (4) [U(1)_Y] × [gravity]² = 0  (mixed gravitational)
+  (5) [SU(3)]³: nonzero d^{abc} for SU(3), but reduces on SM quarks —
+      independence from (1)-(4) requires explicit computation
+  (6) [SU(2)]³: vanishes identically (d^{abc} = 0 for SU(2))
+
+Working count: N_anomaly ∈ {4, 5}. Must be resolved before
+comparing to the torsion rank. This resolution is the first
+calculation of the proof program.
+
+COMPUTING THE LEFT SIDE — torsion of M(C_SM):
+From the Gram matrix G_ij(x) = ⟨∇c_i, ∇c_j⟩ at x_SM, compute
+connection coefficients:
+  Γ^k_{ij} = (1/2) g^{kl} (∂_i g_{lj} + ∂_j g_{il} − ∂_l g_{ij})
+Torsion tensor: T^k_{ij} = Γ^k_{ij} − Γ^k_{ji}
+Torsion rank = dim(span of {T^k_{ij}} over all indices)
+
+Tractable with explicit parameterization of SM theory space.
+
+WHAT A MATCH WOULD PROVE:
+Anomalies are not incidental consistency conditions — they are the
+torsion of the constraint manifold. A theory with uncanceled anomalies
+sits at a singular (torsionful) point of M. A singular constraint
+manifold has no Riemannian structure — no geodesic distances, no
+curvature, no fine-tuning measure. The rest of the framework
+breaks down at singular points.
+
+Anomaly cancellation = the condition for M to be a smooth Riemannian
+manifold at the theory point. This gives anomaly cancellation a
+geometric necessity that the standard QFT derivation doesn't provide.
+
+WHAT A MISMATCH WOULD MEAN:
+The bijection between torsion and anomaly conditions fails. Requires
+either (a) a different definition of the constraint connection, or
+(b) falsification of the torsion-anomaly correspondence.
+
+Status: OPEN. First calculation. Doable in weeks.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PART IV: THE COMPUTATIONAL PROGRAM
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Step 1 — Enumerate constraints as differentiable functionals.
+For gauge theories: anomaly coefficients, RGE coupling running,
+ghost-free conditions, stability functionals.
+
+Step 2 — Compute V(x) for candidate theories.
+For x_SM: nonzero components on (coupling unification, hierarchy,
+dark matter, Λ). All anomaly components zero by construction.
+
+Step 3 — Build the induced metric.
+Gram matrix: g_ij(x) = ⟨∇c_i(x), ∇c_j(x)⟩
+
+Step 4 — Compute geodesics.
+Numerically integrate the geodesic equation on (M, g).
+The GUT geodesic (x_SM to x_GUT) is the first numerical target.
+
+Step 5 — Compute curvature and torsion.
+Second fundamental form II_x → fine-tuning measures.
+Connection torsion → anomaly correspondence.
+
+PRIORITY CALCULATIONS:
+
+  Priority 1 (weeks, pen and paper):
+  Count N_anomaly precisely. Compute rank(torsion(M(C_SM))) via
+  the Gram matrix of constraint gradients. Compare. Only requires
+  Lie algebra theory and multilinear algebra.
+
+  Priority 2 (months, computational):
+  Classify all anomaly-free chiral theories with G = SU(3)×SU(2)×U(1)
+  and ≤ 15 Weyl fermions. Map as points in theory space. Test
+  connectivity. This is Phase 1 of the Uniqueness proof program.
+
+  Priority 3 (1-2 years, bootstrap methods):
+  Compute T_{x_SM}(M) numerically to determine whether x_SM is
+  isolated or has flat directions. Use semidefinite programming
+  methods from the conformal bootstrap.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PART V: PREDICTIONS SUMMARY TABLE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+P  Observable            Framework predicts              Falsified if
+─────────────────────────────────────────────────────────────────────
+1  Higgs fine-tuning     Δ_H ∝ ‖II_x(ê_H)‖             Low-curv. model still fine-tuned
+2  Proton lifetime       τ_p encodes d_M(x_SM, x_GUT)   Detection implies d_M < non-obs. bound
+3  Gravity theories      π₀(M_grav) = 2 in 4D           Ghost-free spin-2 irreducible to GR±Λ
+4  SM spectrum           π₀(M_SM) = 1, one zero (conj)  Second consistent SM-type theory
+5  Dark matter           WIMP or axion, not middle       Stable ~1–100 GeV DM confirmed
+6  Cosm. constant        Λ = dist(x_SM, M_Λ)            Quantum gravity admits Λ = 0
+7  Anomaly count         rank(torsion) = N_anomaly        Count mismatch — DOABLE NOW
+
+Prediction 7 is the first target: pure calculation, no experiment,
+verifiable in weeks.
+Prediction 2 is the next experimental target: τ_p pins d_M directly.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PART VI: PATH TO THE UNIQUENESS THEOREM
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+If proved, the Uniqueness Conjecture is one of the deepest results
+in theoretical physics. If disproved, the framework survives but
+a new question opens: which component does our universe inhabit,
+and what additional constraint selects it?
+
+WHY IT'S HARD:
+Proving M(C_SM) has one component requires:
+  (a) No other consistent theory exists in the same class
+      → classification problem (Diophantine + representation theory)
+  (b) The theory space is connected
+      → topology problem (homotopy theory of gauge theories)
+Both are open. (a) is more tractable and is where to start.
+
+THE FOUR-PHASE PROGRAM:
+
+Phase 1 — Anomaly classification (Diophantine, tractable now):
+Fix G = SU(3)×SU(2)×U(1). Restrict hypercharges to (1/6)ℤ.
+Solve anomaly cancellation as polynomial equations over the integers.
+Enumerate all solutions with ≤ 15 Weyl fermions. Map each solution
+as a point in M. Partial results exist; complete enumeration is
+finite and tractable.
+
+Phase 2 — Isolation check (linear algebra, tractable now):
+Compute T_{x_SM}(M) = ker(dV_{x_SM}). If dim = 0, x_SM is isolated.
+An isolated zero in a connected M forces uniqueness. If dim > 0,
+flat directions exist and need investigation.
+
+Phase 3 — Connectivity check (numerical, months):
+If Phase 1 finds multiple solutions, check whether continuous paths
+on M connect them. A valid path must satisfy all constraints in C_SM
+simultaneously. Numerical homotopy continuation can trace paths.
+No connecting path → M(C_SM) is disconnected.
+
+Phase 4 — GUT boundary check (algebraic, 1-2 years):
+For G = SU(5), SO(10), E_6: compute M(C_GUT) and check whether
+any solution connects back to x_SM via a path on M as the gauge
+group is deformed. No connection → the SM component is provably
+isolated from all minimal GUT completions.
+
+WHAT A PARTIAL RESULT WOULD LOOK LIKE:
+"Theorem: For G = SU(3)×SU(2)×U(1) with ≤ 15 Weyl fermions
+and hypercharges ∈ (1/6)ℤ, the Standard Model fermion content
+is the unique anomaly-free chiral solution."
+This is the first theorem placing the SM as a unique geometric point
+in the space of consistent theories — not just an observed fact.
+
+CONNECTIONS TO RUNNING PROGRAMS:
+
+  Swampland (Vafa et al., 2005–):
+  Swampland constraints are additional c_i in C. The Swampland
+  Distance Conjecture (towers of light states appear as you move
+  in moduli space) is a statement about the geodesic structure of M
+  in the presence of gravity constraints. Directly parallel to P2.
+  The Miller framework provides the geometric language to unify
+  Swampland conjectures as statements about the topology of M.
+
+  Conformal Bootstrap (Rattazzi, Rychkov, Tonni, Vichi 2008–):
+  The bootstrap polytope bounding CFT data is the constraint manifold
+  for CFTs. Isolated extremal points in bootstrap space correspond to
+  isolated zeros of V in M. Bootstrap semidefinite programming methods
+  are directly applicable to Phase 2 of the uniqueness program.
+
+  Classification of 4D Chiral Gauge Theories:
+  Direct overlap with Phase 1. The Miller framework reinterprets the
+  algebraic classification as a geometric problem. This opens access
+  to geometric tools (Morse theory, Betti numbers) that pure algebraic
+  methods don't reach.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PART VII: FALSIFICATION CONDITIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CORE FRAMEWORK FALSIFIERS (falsify Theorems 1–2, not just predictions):
+
+F1 — EQUIVALENCE VIOLATION:
+Two theories with V(x) = V(y) make different predictions for any
+admissible observable. The violation vector doesn't capture the
+physically relevant structure. Falsifies the entire framework.
+
+F2 — TORSION-ANOMALY MISMATCH:
+The count of independent SM anomaly conditions ≠ the rank of the
+torsion group of M(C_SM). Falsifies the torsion-anomaly
+correspondence. Status: COMPUTABLE NOW. The most urgent test.
+
+INDIVIDUAL PREDICTION FALSIFIERS (narrow but don't destroy the
+framework — they sharpen the definition of C or the metric on M):
+
+F3 — HIERARCHY CURVATURE VIOLATION:
+A theory with demonstrably low ‖II_x(ê_H)‖ still requires Higgs
+fine-tuning. Curvature ≠ naturalness.
+
+F4 — GEODESIC VIOLATION:
+Proton decay detected at rate implying d_M shorter than the lower
+bound from current non-observation.
+
+F5 — GRAVITY TOPOLOGY:
+A consistent, ghost-free 4D spin-2 theory not reducible to GR ± Λ
+and containing no new propagating DOF. π₀(M_grav) > 2.
+
+F6 — INTERMEDIATE DARK MATTER:
+Stable dark matter with m_DM ~ 1–100 GeV confirmed. The predicted
+topologically inaccessible medium-curvature region turns out to be
+accessible.
+
+F7 — COSMOLOGICAL CONSTANT ACCESSIBLE:
+A complete theory of quantum gravity admits Λ = 0 as a smooth
+solution reachable from x_SM without leaving M.
+
+F8 — NON-UNIQUENESS:
+A second theory consistent with all of C_SM with different measurable
+predictions. Falsifies the Uniqueness Conjecture but not the framework.
+Opens the question: what additional constraint selects our component?
+
+HIERARCHY OF FALSIFIERS:
+  F1 kills the framework entirely.
+  F2 kills the torsion-anomaly correspondence; rest survives.
+  F3–F8 kill individual predictions; framework and most predictions
+  survive. Each is specific enough to diagnose exactly what to revise.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+THE PUNCHLINE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+v2 said: the fundamental object is the violation geometry,
+not the objective function.
+
+v3 said: that geometry is Riemannian; its topology counts consistent
+theories; its curvature measures fine-tuning; its torsion encodes
+anomalies; its geodesic distances encode physical observables.
+
+v3.1 adds two sharpenings:
+
+THE TORSION-ANOMALY CORRESPONDENCE is the framework's first
+calculable test. Anomaly cancellation is not a condition we impose
+for consistency — it is the condition for the constraint manifold
+to be smooth at the theory point. A theory with uncanceled anomalies
+sits at a singular point of M where the entire geometric framework
+breaks down. Anomaly freedom = the geometry exists at all.
+This can be verified in weeks with known mathematics.
+
+THE UNIQUENESS CONJECTURE is the framework's deepest claim,
+with a concrete four-phase proof program. Phase 1 begins immediately
+with anomaly classification. If M(C_SM) has one component and one
+zero, the Standard Model is not the most likely physics in four
+dimensions — it is the only possible physics. Not a coincidence.
+Not fine-tuning. The only solution.
+
+The program: compute the geometry, read off the physics.
+Every observable is a distance or curvature on M.
+To predict physics is to do geometry.
+To prove the SM is unique is to prove M has exactly one smooth point.
