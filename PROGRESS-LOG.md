@@ -158,3 +158,56 @@ number. Then directed reduction graph (quasi-metric).
 - Canonical-skeleton generating-set choice has measured tie-risk for wilder groups (fine here;
   multiset-over-all-min-gen-sets is the costlier fix if a false split ever appears).
 - Proof costs still hand-assigned; savings percentages are demo-grade.
+
+---
+
+## 2026-06-11 — Session 1, entry 3: CONFIDENCE CALIBRATION (Rung 3) — one pass, one HONEST fail
+
+**DID:**
+- Built `equivalence-engine-v3.ts`: every conjectured cluster now ships with EVIDENCE BITS:
+  (a) empiricalBits = sum over survived probes of -log2(cast-wide agreement rate) — Bayes-factor
+  logic (invariants are sound, so P(agree|equivalent)=1; only the chance-agreement rate matters);
+  independence assumed, so the conservative best-single-probe floor is printed too.
+  (b) valueBits = MDL digits-of-agreement for term probes (agreeing on a term of size v ≈ log2 v
+  bits against a uniform-digits null). Bands: <3 WEAK / 3-8 MODERATE / >8 STRONG.
+- Trapped casts: v1's cospectral graph maze + THE classic pencil — Moser circle-division
+  (1,2,4,8,16,31,...) seeded against two presentations of powers of 2.
+
+**RESULT (real run, node, 2026-06-11):**
+- GRAPHS PASS: smart-engine true clusters each survived all 5 probes -> 7.78 bits;
+  spectrum-only Schwenk false merge survived 1 probe -> 2.14 bits -> flagged WEAK.
+  Every false merge scored below every true cluster. Calibration SEPARATED.
+- MOSER FAIL (informative): under a budget menu (first3+first5 only), the false cluster
+  {pow2, pow2, circle-regions} and the TRUE Catalan pair scored IDENTICAL empiricalBits (4.44),
+  and valueBits ranked the false cluster HIGHER (11.0 vs 9.1). Verdict printed honestly:
+  NOT SEPARATED. With 5 terms the pencil is mathematically indistinguishable from an arch —
+  that is WHY Moser's sequence is famous. Both sat in MODERATE band (~22:1), which is the
+  correct epistemic state: suggestive, nowhere near conclusive.
+- Full menu: trap dies (parity splits at cost 2); surviving true clusters hit STRONG
+  (15.3 empirical bits; valueBits 46-53 ~ 10^14:1 for ten-term agreement on huge values).
+
+**LEARNED:**
+- empiricalBits as built are CLUSTER-INDEPENDENT given the same survived-probe set (cast-wide
+  per-probe rates) — they measure the MENU's discrimination power, not the specific cluster's.
+  The cluster-specific part lives in valueBits, whose uniform-digits null is naive for
+  "natural" small numbers (lots of real counting sequences start 1,2,4,8,16 — the null
+  overstates surprise exactly where mathematics is most tempting). ◐
+- The right fix is NOT better scoring of the same agreement — it is MORE PROBES (Chaitin again)
+  plus a smarter null. v4 candidates: leave-cluster-out agreement rates; null = OEIS prefix
+  frequency ("how many known sequences share this prefix") — using OEIS as a NULL MODEL rather
+  than an oracle is a genuinely fresh use of it. ✦-leaning, needs prior-art check before any claim.
+- A calibration gate that can FAIL and is reported failing is worth more than one that always
+  passes. The failed gate is the system working.
+
+**CURRENT RUNG: 3 — mechanism built and honestly characterized.** Bits separate lucky-collision
+clusters from heavily-tested clusters (graphs: clean separation). Known limitation documented
+(budget-menu ties). Good enough to climb: Rung 4 needs hit-rate on equivalences we did NOT design.
+
+**NEXT:** directed reduction graph (quasi-metric: A reduces-to B is asymmetric; prove cheapest
+node, propagate along edges), then the Rung-4 gauntlet: Catalan-family bijections (count
+combinatorial families and see who collides) + group-isomorphism rediscovery, neither told.
+
+**OPEN RISKS / honesty flags:**
+- valueBits null model (uniform digits) overstates surprise for small/structured values — do not
+  quote valueBits as betting odds to anyone until the null is upgraded.
+- Bands (3/8 bits) are author-chosen round numbers, not fitted to anything. Cosmetic until Rung 4.
