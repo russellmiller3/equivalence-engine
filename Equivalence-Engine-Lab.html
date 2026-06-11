@@ -297,7 +297,9 @@ language: it looks like an arch but it's a balanced pencil. Watch it happen, the
 <p class="lead">Everything above is the trainer maze. Overnight the engine climbed three rungs:
 it crossed <b>domains</b>, learned to state its <b>confidence</b>, got honest about
 <b>proof economics</b> &mdash; and then ran the credibility gauntlet: rediscover equivalences
-that belong to mathematics, not to us. <b>Five verdicts, five hits.</b></p>
+that belong to mathematics, not to us. <b>Seven verdicts, seven hits</b> &mdash; the last two
+on line-ups <i>no human picked</i>, and the engine now moves in parallel (a worker pool runs
+hundreds of fresh line-ups at once).</p>
 
 <h3>The cross-domain bridge</h3>
 <p>A pentagon network, an abstract mod-5 addition table, and a scrambled "clock arithmetic" table
@@ -341,6 +343,19 @@ square skeleton while being genuinely different groups &mdash; a 2-unit element-
     including Lucas, which truly shares the dynamics with a different seed. One cast, two granularities,
     both exactly right.</p>
     <p class="gnum">1 probe, cost 3 &middot; "not the same sequence; same dynamics"</p></div>
+  <div class="gcard"><span class="ghit">HIT</span><h5>G5 &middot; nobody picked the line-up</h5>
+    <p>The standing objection: "you curated the cast." Killed at small scale &mdash; the cast is now
+    <i>every</i> group of order 2&ndash;15 (the complete classification, 27 species, built by mechanical
+    recipes) and the shuffles come from a seeded random generator. Change the seed, new line-up.
+    The engine re-classified <b>200 line-ups out of 200</b>, zero false merges, buying the same three
+    probes every time.</p>
+    <p class="gnum">200/200 &middot; parallel sweep, serial and parallel verdicts asserted identical</p></div>
+  <div class="gcard"><span class="ghit">HIT</span><h5>G6 &middot; the order-16 wall</h5>
+    <p>Order 16 is where cheap fingerprints famously die. The old toolkit failed in public: two pairs of
+    genuinely different groups tied on <i>every</i> probe it owned (certified non-twins by a real
+    isomorphism checker). Handed two stronger probes, the engine bought the one that splits both walls
+    &mdash; once &mdash; and refused the plausible-looking one that splits neither.</p>
+    <p class="gnum">all 41 species of order 2&ndash;16, 200/200 line-ups &middot; the decoy probe was never purchased</p></div>
   <div class="gcard"><span class="ghit">NEW</span><h5>Confidence &amp; honest economics</h5>
     <p>Every family now carries <b>evidence bits</b> (the Schwenk trap scores 2.1 bits vs 7.8 for real families
     &mdash; flagged weak, correctly). And proof transfer is no longer "free": with honest asymmetric reduction
@@ -355,7 +370,10 @@ square skeleton while being genuinely different groups &mdash; a 2-unit element-
 
 <div class="honest"><span class="k">Honest fine print, overnight edition</span>
   <ul style="margin:8px 0 0;padding-left:20px">
-    <li><b>5/5 is a first pass, not "reliability."</b> Casts were small and we picked the line-ups (the equivalences themselves are mathematics' own).</li>
+    <li><b>7/7 is a strong pass, not "solved."</b> G1&ndash;G4 line-ups were hand-picked; G5&ndash;G6 retired
+    that objection at small scale (complete classification + seeded-random shuffles, 200 line-ups each).
+    The objection that still stands: the <i>recipes and the probes</i> are still ours, and harder walls
+    exist (order 27+, order 64) where today's strongest probe also ties.</li>
     <li><b>Nothing here is new mathematics.</b> Catalan bijections and the order-8 classification are textbook. What's shown: the loop rediscovers them mechanically, cheaply, with calibrated doubt.</li>
     <li><b>Reduction and proof costs are hand-assigned demo numbers.</b> The root-flip phenomenon is real math (cheapest arborescence); the specific numbers are not.</li>
     <li>One calibration test <b>failed honestly</b>: with only 5 terms of evidence, the famous circle-regions coincidence (1,2,4,8,16,31&hellip;) is mathematically indistinguishable from a true family &mdash; the engine said "moderate, don't trust" for both, which is the correct epistemic state. Full numbers in PROGRESS-LOG.md.</li>
