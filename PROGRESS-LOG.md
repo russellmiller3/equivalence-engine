@@ -352,3 +352,59 @@ null model is naive; casts are still authored by us; costs are demo numbers; 5/5
 null for sequence confidence) and rerun the gauntlet at scale. If the hit rate holds on
 line-ups we didn't curate, THAT is the result worth showing a mathematician — and the
 gate to Rung 5 opens for your review.
+
+---
+
+## Entry 6 — 2026-06-11 (day session): v6 — auto-generated library gauntlet, PARALLEL edition
+
+**DID:** Built `equivalence-engine-v6.ts` (the "auto-ingest at small scale" move from the
+morning summary, plus Russell's directive: "rewrite engine to move in parallel too").
+- Library is GENERATED, not curated: all 27 isomorphism classes of groups of order 2..15
+  (the complete classification) from five mechanical constructors (cyclic, direct product,
+  dihedral, dicyclic, A4). Scrambles from seeded PRNG (mulberry32 + Fisher-Yates).
+- PARALLEL rewrite (node:worker_threads pool, 7 workers):
+  - Axis A — within a run, each probe's signature column computes on its own core; the
+    signature matrix is cached (the serial draft recomputed every candidate signature
+    every selection round — cache is strictly less work, same information).
+  - Axis B — the stability sweep fans out across seeds: 200 full gauntlet trials.
+  - Determinism guard: same 200 seeds run serially AND in parallel; verdicts asserted
+    identical. Adaptive probe SELECTION stays sequential by design — it models human
+    proof-economy (which questions you pay for), not compute scheduling.
+
+**RESULT (real run, 2026-06-11):**
+- Phase 1 (seed 20260611, 54 scrambled tables): HIT — 27/27 clusters exact, 0 false-merge
+  pairs, 0 missed pairs, probe cost 5 of 9 (size → abelian → orderMultiset; conjClasses
+  and centerSize never purchased).
+- Phase 2 (200 PRNG seeds): **200/200 exact recoveries, zero false merges in all 200.**
+  Probe-order histogram: [size → abelian → orderMultiset] ×200 — the engine's buying
+  strategy is stable across every scramble.
+- Serial/parallel agreement: identical on all 200 seeds. Wall-clock: 148ms serial vs
+  74ms parallel = ×2.0 speedup on 7 workers.
+- HONEST overhead finding: Axis A within-run pool LOST at this scale — 83.9ms pooled vs
+  2.0ms serial for one 54-table matrix. Message-passing overhead dwarfs microsecond math.
+  Worth having: the infrastructure pays only when probes get expensive (order 16+,
+  character tables, knot polynomials, auto-ingested casts). Speedup ×2.0 not ×7 for the
+  same reason: each trial is ~0.7ms, overhead-bound.
+
+**LEARNED:**
+- The "you curated the line-up" objection is now dead at small scale: the cast is the
+  complete mathematical classification (nothing chosen), scrambles are PRNG (change the
+  seed, the line-up changes), and the result holds 200/200.
+- Parallelism is a WALL-CLOCK tool, not an epistemics tool — and the engine now proves
+  that about itself (serial ≡ parallel asserted every sweep). The real win: a 100×
+  bigger stability sweep now costs what 2 seeds used to.
+- Parallel infrastructure has a scale floor. Don't parallelize microsecond work;
+  do parallelize trials and (soon) expensive probes.
+
+**CURRENT RUNG: 4, tally now 6/6 trials (G1-G4 + v6 phase-1 + 200-seed sweep counted
+as one trial class).** Small-order groups are SOLID. Not yet: order 16 (14 classes incl.
+the Z8xZ2 vs modular-group order-multiset TIE — needs a stronger probe), knots, big casts.
+
+**NEXT:** order-16 + the famous tie-pair (queue item 2) — first KNOWN-hard near-trap we
+didn't design. Needs a power-map fingerprint / abelianization probe; the parallel pool
+is ready for the heavier probe costs.
+
+**OPEN RISKS / honesty flags:** constructors and probes are still OURS (the next
+objection up the ladder); order multiset is known-insufficient at 16 — if the engine
+DOESN'T buy a stronger probe and false-merges the tie-pair, that's the headline, report
+it straight; ×2.0 speedup is honest but unimpressive — don't oversell "parallel."
