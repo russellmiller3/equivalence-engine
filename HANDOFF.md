@@ -54,6 +54,12 @@ This grew out of asking "does the framework do anything in pure math?" Honest jo
 
 ## 2. WHERE WE STOPPED / WHAT HE ASKED FOR NEXT
 
+> **STATUS UPDATE 2026-06-11 (overnight session): items 1 and 2 below are DONE — see
+> PROGRESS-LOG.md entries 1-5 (the authoritative record).** Lab page built and verified;
+> engine broadened cross-domain (v2), confidence-calibrated (v3), reduction-graph-honest (v4),
+> and the Rung-4 gauntlet stands at 5/5 (v4+v5). Rung 5 (open problems) remains GATED on
+> Russell's review. The natural next moves are listed at the end of PROGRESS-LOG.md.
+
 He said: **"do both"** then **"keep working overnight, make it as broad as you reasonably can, then build an interactive HTML to show visually/interactively how it works (maybe do the HTML first)."** Then he asked to package everything into this folder with this handoff first.
 
 So the **immediate next deliverables**, in his stated priority:
@@ -142,7 +148,14 @@ Keep the engine's validated results in `equivalence-engine.ts` footer in sync. I
 
 - **`Miller's Conjecture v5 - Unified.md`** — THE current canonical framework doc. Merges v4 (principles) + v3.1/"Sonnet" (machinery). Has honesty marks, the two-gate sieve, two-class theorem, §12 Shannon, Part VII Roadmap (R1 compression theorem sketch, R2 first-pass anomaly count N_anomaly=4), appendices, and a concordance table (Appendix C) showing what came from where. **Edit THIS one** for framework changes.
 - **`Millers-Conjecture-ZeroToHero.html`** — the interactive "5 levels" (now 6) explainer, forest·lake·mountain LIGHT theme. Levels: 1 Intuition (tremor: arch vs pencil), 2 Shadows (grading-curve morpher), 3 Rigidity (kick-the-zero transversal vs tangent), 4 Gödel+Shannon (constraint channel), 5 The Climb (signposts), 6 Math: a Lens (coincidence classifier game). **The new engine HTML/Level-7 should match this file's look and ideally be added here or as a sibling page.**
-- **`equivalence-engine.ts`** — the WORKING engine prototype (graphs). Adaptive probe selection + branch&bound. Runs in the execute_typescript sandbox (wrap `runEngine(demoNodes())` in `async function run(){...}`). Last-validated results are in the file's footer comment. **Use this as the base to broaden cross-domain and to drive the HTML.**
+- **`equivalence-engine.ts`** — the v1 prototype (graphs). Adaptive probe selection + branch&bound. Superseded by v2-v5 below but kept as the baseline reference.
+- **`Equivalence-Engine-Lab.html`** *(2026-06-11)* — the interactive Lab page (STEP 1 deliverable): adaptive stepper with audition table, Schwenk trap demo, branch&bound meters, plus the overnight gauntlet scoreboard and cross-domain bridge panel. Same theme as ZeroToHero; pixel-verified.
+- **`equivalence-engine-v2.ts`** *(2026-06-11)* — CROSS-DOMAIN engine (Rung 2): graphs + finite groups + modular tables + sequences; Cayley-skeleton bridge; typed conjectures (equivalence relative to a probe suite); 3 measured traps.
+- **`equivalence-engine-v3.ts`** *(2026-06-11)* — CONFIDENCE (Rung 3): evidence bits per cluster (empirical + MDL valueBits); graph calibration separates true-vs-false; Moser circle-regions budget-tie documented as an honest fail.
+- **`equivalence-engine-v4.ts`** *(2026-06-11)* — DIRECTED REDUCTION GRAPH (quasi-metric arborescence planning; root flips under asymmetric costs) + GAUNTLET trials G1 (Catalan family) and G2 (order-8 groups). Both HIT.
+- **`equivalence-engine-v5.ts`** *(2026-06-11)* — GAUNTLET reliability round: G3 (order-12 groups), G4-fine/G4-coarse (Fibonacci family + offset lesson). All HIT; running tally 5/5.
+- **`.claude/serve.mjs` + `.claude/launch.json`** — static preview server (port 8123) used for screenshot verification of the HTML pages.
+- The folder is now a LOCAL git repo (no remote, never pushed). Work pattern: feature branch → commit → merge to main → delete branch. History is the audit trail.
 - **`Miller's Conjecture v4 - Unified Framework.md`** — parent (principles). Reference/history.
 - **`Miller's Conjecture - Sonnet Version.txt`** — parent v3.1 (the geometric machinery: metric, curvature=fine-tuning, torsion=anomaly, geodesics, 7 predictions). Reference/history.
 - **`Miller Prediction Register.md`** — the dated falsifiable bets (accountability surface; suicide clause: 0-for-5 by 2035 ⇒ principle declared wrong).

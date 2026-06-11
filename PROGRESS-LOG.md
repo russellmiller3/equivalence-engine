@@ -311,3 +311,44 @@ adversarial decoys at scale. Rung 5 remains gated on Russell.
 
 **NEXT:** surface results visually in the Lab page (gauntlet scoreboard + cross-domain
 bridge + reduction plan), refresh HANDOFF.md, leave the morning summary.
+
+---
+
+# ☀️ MORNING SUMMARY — for Russell (2026-06-11, overnight session)
+
+**What you asked for:** the HTML first, then broaden the engine as far as reasonable, climb
+the ladder, keep it honest, don't stop.
+
+**What got built (all on local git main, never pushed — 7 merges, every run real):**
+1. **`Equivalence-Engine-Lab.html`** — open it. You can step the engine probe by probe,
+   watch it choose the cheapest revealing question, spring the false-merge trap, and see
+   the savings meters. Bottom section = the overnight scoreboard.
+2. **The engine crossed domains** (v2): a pentagon network, two scrambled mod-5 tables, and
+   a clock-arithmetic table landed in ONE family — held by real structure (the Cayley-skeleton
+   spectrum), not by counting elements. Your "category theory without the category" demo exists.
+3. **It states its confidence** (v3): every family carries evidence bits. The Schwenk trap
+   scores 2.1 bits; real families 7.8. One test FAILED honestly: with 5 terms, the famous
+   circle-regions coincidence is indistinguishable from a real family — engine said
+   "moderate, don't trust" for both, which is the truth.
+4. **It got honest about proof economics** (v4): transferring a proof isn't free or symmetric.
+   With real (hand-assigned) reduction costs, the right member to prove first FLIPPED from
+   the cheapest one to the textbook hub. The old "78% saved free" claim is retired.
+5. **THE GAUNTLET: 5/5.** It rediscovered — never having been told — the Catalan bijection
+   family (rejecting Bell numbers, which agree on 4 terms by accident), the classification
+   of all groups of order 8 AND order 12 (buying the order-multiset probe exactly when the
+   famous twins demanded it), and the Fibonacci family at two honest granularities
+   (the shifted bitstring count kept out at "same sequence," reunited at "same dynamics").
+
+**What worked:** the whole loop — enumerate → probe adaptively → cluster → calibrate →
+plan proofs — runs end to end on real mathematical material and tells the truth about
+its own uncertainty.
+
+**What didn't / honest flags:** the Moser budget-tie (above) — small-evidence confidence
+can't separate famous coincidences from real families, by mathematical necessity; valueBits'
+null model is naive; casts are still authored by us; costs are demo numbers; 5/5 ≠ "reliable."
+
+**The single best next move:** make the line-ups NOT ours — auto-ingest a real library
+(all groups of order ≤16 is ~50 tables we can generate; OEIS prefix-frequency as the honest
+null for sequence confidence) and rerun the gauntlet at scale. If the hit rate holds on
+line-ups we didn't curate, THAT is the result worth showing a mathematician — and the
+gate to Rung 5 opens for your review.
