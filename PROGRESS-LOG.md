@@ -52,3 +52,46 @@
   unknowable — manage via more probes + calibrated confidence, never claim certainty.
 - Do NOT climb past Rung 4 (credibility gauntlet) until the tool rediscovers KNOWN equivalences
   it was not told. No pointing at open problems before that.
+
+---
+
+## 2026-06-10 — Session 1, entry 1: interactive Lab page SHIPPED
+
+**DID:**
+- Built `Equivalence-Engine-Lab.html` — standalone sibling page to ZeroToHero, same
+  forest·lake·mountain light theme. Contains: (1) the 12-graph cast drawn as canvas cards,
+  (2) a live adaptive-probe stepper with an "audition table" showing WHY each probe was chosen
+  (pairs-split / cost for every candidate), (3) suspect-pairs-vs-cost descent chart,
+  (4) families view with prove-cheapest-member highlighted, (5) live brute-vs-toolkit meters,
+  (6) the Schwenk cospectral trap demo: spectrum-only false merge appears (red), one cheap
+  degree-list probe kills it, (7) honest fine-print box (conjectures-not-proofs, hand-assigned
+  costs, Chaitin caveat).
+- Put the project under local git (no remote, no push). Added `.claude/serve.mjs` +
+  `launch.json` static preview server for screenshot verification.
+
+**RESULT (pixel-verified in a real browser, not DOM-asserted):**
+- Stepper reproduces the validated TS run EXACTLY: picks edgeCount → degreeSeq → triangleCnt,
+  total cost 6, suspect pairs 66 → 21 → 15 → 9, STOPS correctly, spectrum never needed.
+- Reveal-truth shows all 5 families pure (0 false merges). Meters show 74 → 16 = 78% saved.
+- Trap demo: spectrum-only merges STAR + SQ+1 into one red FALSE-MERGE family; adding
+  degree-list (cost 2) yields 5 pure families at total cost 12 vs smart 6.
+- Fixed during review: red removed from normal family palette (red = false merge ONLY).
+
+**LEARNED:**
+- The relabeled costumes genuinely look different when drawn (index-order circular layout) —
+  the visual sells "same problem in a costume" with zero extra work.
+- Two-phase audition display (show ALL candidates + verdicts each step) is the best
+  explainer of "adaptive": the table makes the cheapskate rule visible.
+
+**CURRENT RUNG:** 1 (unchanged — this was the visualization deliverable, Russell's STEP 1).
+
+**NEXT:** equivalence-engine-v2.ts — cross-domain (graphs + finite groups + modular tables +
+integer sequences) with the Cayley-functor bridge as a probe, seeded traps
+(S3-vs-Z6 cheap-Cayley false merge killed by abelian?; Z4-vs-V4 killed by element orders;
+Fib-vs-Lucas growth-rate false merge killed by first-terms). Run with node, record numbers.
+
+**OPEN RISKS / honesty flags:**
+- Lab page hand-ports the engine into vanilla JS (standalone file:// page can't import);
+  keep the two in sync if engine logic changes.
+- All Lab numbers inherit Session-0 caveats (hand-assigned proof costs; soundness checkable
+  only because ground truth was planted).

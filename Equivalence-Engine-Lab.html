@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Miller's Conjecture · The Equivalence Engine Lab</title>
+<style>
+  :root{
+    /* forest · lake · mountain — light theme (shared with ZeroToHero) */
+    --bg:#eef4f0;        /* alpine mist        */
+    --panel:#ffffff;     /* snow               */
+    --panel2:#e3ece6;    /* lake foam          */
+    --ink:#1d302a;       /* deep pine          */
+    --dim:#5d7068;       /* slate sage         */
+    --accent:#2c7fa6;    /* lake blue          */
+    --accent2:#bf7d34;   /* larch / mountain amber */
+    --good:#2e8b57;      /* forest green       */
+    --bad:#c24a39;       /* maple clay         */
+    --line:#c9dcd0;      /* soft sage line     */
+    --mono:'SF Mono',ui-monospace,'Cascadia Code',Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:
+      radial-gradient(1200px 500px at 50% -120px, #dcebe2 0%, transparent 70%),
+      var(--bg);
+    color:var(--ink);
+    font:17px/1.7 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;}
+  a{color:var(--accent)}
+  .wrap{max-width:980px;margin:0 auto;padding:0 22px 140px}
+
+  nav{position:sticky;top:0;z-index:50;background:rgba(238,244,240,.88);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .inner{max-width:980px;margin:0 auto;display:flex;gap:6px;flex-wrap:wrap;
+    align-items:center;padding:10px 22px}
+  nav b{margin-right:auto;font-size:15px;letter-spacing:.3px;color:var(--dim)}
+  nav a.navlink{font-size:13px;color:var(--dim);text-decoration:none;border:1px solid var(--line);
+    background:var(--panel);border-radius:20px;padding:5px 13px;transition:.15s}
+  nav a.navlink:hover{color:var(--ink);border-color:var(--accent)}
+
+  header.hero{padding:60px 0 16px;text-align:center}
+  header.hero h1{font-size:40px;line-height:1.12;margin:0 0 10px;letter-spacing:-.5px}
+  header.hero .sub{color:var(--dim);font-size:19px;max-width:680px;margin:0 auto}
+  .byline{margin-top:14px;color:var(--dim);font-size:14px}
+
+  h2{font-size:28px;margin:46px 0 6px;letter-spacing:-.3px}
+  h3{font-size:20px;margin:30px 0 6px;color:var(--accent2)}
+  p{margin:14px 0}
+  .lead{font-size:19px}
+  .small{font-size:14px;color:var(--dim)}
+  blockquote{margin:22px 0;padding:14px 20px;border-left:3px solid var(--accent);
+    background:var(--panel);border:1px solid var(--line);border-left-width:3px;
+    border-radius:0 8px 8px 0;color:#22463b}
+  code,.mono{font-family:var(--mono);font-size:.92em;background:#e8f0ec;padding:1px 6px;border-radius:5px;color:#1f5e80}
+  hr{border:none;border-top:1px solid var(--line);margin:36px 0}
+
+  .pill{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px;
+    vertical-align:middle;margin:0 2px}
+  .p-star{background:#d8efe0;color:#1f6b41}
+  .p-half{background:#f6e7c9;color:#8a5e16}
+  .p-you {background:#d6e8f2;color:#1f5e80}
+
+  .demo{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:18px;margin:26px 0;box-shadow:0 2px 14px rgba(31,72,60,.05)}
+  .demo h4{margin:0 0 4px;font-size:15px;letter-spacing:.5px;text-transform:uppercase;color:var(--dim)}
+  .ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 4px}
+  .btn{background:var(--accent);color:#fff;border:none;border-radius:9px;padding:9px 16px;
+    font-size:14.5px;font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(44,127,166,.22);transition:.15s}
+  .btn:hover{filter:brightness(1.06)}
+  .btn:disabled{background:#9fb6ad;cursor:default;box-shadow:none}
+  .btn.alt{background:var(--panel2);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+  .btn.warn{background:var(--accent2)}
+  .readout{font-family:var(--mono);font-size:14px;background:var(--panel2);border:1px solid var(--line);
+    border-radius:8px;padding:10px 14px;margin-top:10px;min-height:22px;color:#24463b}
+  .v-good{color:var(--good);font-weight:700}.v-bad{color:var(--bad);font-weight:700}
+
+  /* cast of objects */
+  .cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:12px;margin-top:12px}
+  .obj{background:var(--panel2);border:2.5px solid var(--line);border-radius:12px;padding:8px 8px 6px;
+    text-align:center;transition:border-color .35s, box-shadow .35s;position:relative}
+  .obj canvas{width:100%;height:auto;display:block;border-radius:8px;background:var(--panel)}
+  .obj .oid{font-family:var(--mono);font-weight:700;font-size:13px;margin-top:5px}
+  .obj .odef{font-size:11.5px;color:var(--dim);line-height:1.35;min-height:30px}
+  .obj .ocost{display:inline-block;font-size:10.5px;font-family:var(--mono);color:#7d6a3e;
+    background:#f3ead2;border-radius:5px;padding:0 6px;margin-top:3px}
+  .obj .otruth{display:none;font-size:10.5px;font-family:var(--mono);font-weight:700;border-radius:5px;
+    padding:0 6px;margin-top:3px;background:#dfe9f2;color:#1f5e80}
+  .revealed .obj .otruth{display:inline-block}
+
+  /* decision table */
+  table.dec{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  table.dec th{font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);
+    text-align:left;padding:6px 8px;border-bottom:1.5px solid var(--line)}
+  table.dec td{padding:6px 8px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:13.5px}
+  table.dec tr.chosen td{background:#e3f0e8;font-weight:700}
+  table.dec tr.dead td{color:#9aa89f}
+  table.dec .why{font-family:inherit;font-size:12.5px;color:var(--dim)}
+
+  /* clusters as chip boxes */
+  .clusters{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .clu{border:2px solid var(--line);border-radius:11px;padding:8px 10px;background:var(--panel);
+    min-width:120px;transition:border-color .35s}
+  .clu .ctitle{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+  .clu .chips{display:flex;flex-wrap:wrap;gap:5px}
+  .chip{font-family:var(--mono);font-size:12.5px;border-radius:6px;padding:2px 7px;background:var(--panel2);
+    border:1px solid var(--line)}
+  .chip.prove{background:#2e8b57;color:#fff;border-color:#2e8b57;font-weight:700}
+  .chip.freebie{opacity:.75}
+  .clu .verdict{font-size:11.5px;font-family:var(--mono);margin-top:6px;display:none}
+  .revealed .clu .verdict{display:block}
+  .clu.mixed{border-color:var(--bad);box-shadow:0 0 14px rgba(194,74,57,.25)}
+
+  /* meters */
+  .meter{margin:10px 0 2px}
+  .meter .mlabel{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);
+    font-family:var(--mono);margin-bottom:3px}
+  .meter .mbar{height:18px;background:var(--panel2);border:1px solid var(--line);border-radius:7px;overflow:hidden}
+  .meter .mfill{height:100%;border-radius:6px 0 0 6px;transition:width .5s}
+  .mfill.brute{background:linear-gradient(90deg,#c98d7e,#c24a39)}
+  .mfill.tool{background:linear-gradient(90deg,#8fc8e0,#2c7fa6)}
+  .savings{font-size:15px;margin-top:8px}
+
+  .grid2{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+  @media(max-width:760px){.grid2{grid-template-columns:1fr}header.hero h1{font-size:31px}}
+
+  canvas.chart{width:100%;height:auto;display:block;background:var(--panel2);border:1px solid var(--line);
+    border-radius:10px;margin-top:10px}
+
+  .log{font-family:var(--mono);font-size:13px;background:#f6faf7;border:1px solid var(--line);border-radius:10px;
+    padding:10px 14px;margin-top:12px;max-height:180px;overflow-y:auto;color:#2c4a3e}
+  .log div{padding:2px 0;border-bottom:1px dashed #dce8e1}
+  .log div:last-child{border-bottom:none}
+  .log .lgood{color:var(--good)} .log .lbad{color:var(--bad)} .log .lpick{color:#1f5e80;font-weight:700}
+
+  .wall{border:1px dashed var(--accent2);border-radius:12px;padding:16px 20px;margin:34px 0;
+    background:linear-gradient(180deg,rgba(191,125,52,.08),transparent)}
+  .wall .k{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--accent2)}
+  .youbox{border:1px solid #bcd6e4;background:#e7f1f7;border-radius:12px;padding:16px 20px;margin:24px 0}
+  .youbox .k{color:#1f5e80;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+  .honest{border:1px solid #e3c9b8;background:#faf2ea;border-radius:12px;padding:16px 20px;margin:24px 0}
+  .honest .k{color:#9e3b29;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+</style>
+</head>
+<body>
+
+<nav><div class="inner">
+  <b>Miller's Conjecture · Equivalence Engine Lab</b>
+  <a class="navlink" href="Millers-Conjecture-ZeroToHero.html">Zero to Hero (levels 1-6)</a>
+</div></nav>
+
+<div class="wrap">
+
+<header class="hero">
+  <h1>The Equivalence Engine <span style="color:var(--accent)">Lab</span></h1>
+  <p class="sub">Twelve problems walk into a maze. Some are secretly the <i>same problem in a costume</i>.
+  Watch the engine ask the cheapest possible questions to find the families &mdash; so you only
+  have to solve <b>one problem per family</b>.</p>
+  <p class="byline">Russell Miller &middot; the mathematics tool that grew out of Miller's Conjecture &middot;
+  <span class="pill p-you">your idea</span> built on <span class="pill p-star">established invariants</span></p>
+</header>
+
+<h2>The idea in 60 seconds</h2>
+<p class="lead">A mathematician facing twelve conjectures faces twelve proofs. But if #3 and #9 are secretly
+the same statement, proving the <b>easier one</b> proves both. The catch: spotting "secretly the same"
+is itself hard.</p>
+<p>The engine's move: ask each object a series of cheap factual questions &mdash; <b>probes</b> &mdash;
+like <i>how many edges do you have?</i> or <i>how many triangles live inside you?</i> Two objects that
+answer <b>every</b> question identically are <i>conjectured</i> to be the same. And the engine is a cheapskate:
+at every turn it picks the question that <b>untangles the most suspects per unit of cost</b>, and it stops
+the moment no question changes anything.</p>
+<blockquote>Same trick as a doctor's triage: don't order the MRI first. Take the temperature first,
+and only escalate if cheap tests leave an ambiguity worth the expensive machine.</blockquote>
+
+<h2>1 &middot; The cast: twelve graphs in costume</h2>
+<p>These are little networks &mdash; dots joined by lines. Five of them are <i>relabelings</i> of other ones:
+same network, scrambled drawing. The engine is <b>not told</b> which. Each card shows the cost a human would
+pay to "prove" that object from scratch (hand-assigned for the demo).</p>
+<p class="small">Card border color = which family the engine currently believes the object belongs to.
+Right now it has asked nothing, so everyone is in one big innocent-until-proven-different family.</p>
+
+<div id="castWrap">
+  <div class="cast" id="cast"></div>
+</div>
+
+<h2>2 &middot; The lab: step the engine</h2>
+<p>Each press of <b>Run next probe</b> makes the engine audition every question it hasn't asked yet:
+how many <i>suspect pairs</i> (pairs it currently can't tell apart) would this question split, and at what cost?
+It picks the best <b>split-per-cost</b> ratio, asks it, and the families re-form.</p>
+
+<div class="demo">
+  <h4>Adaptive probe selection &mdash; live</h4>
+  <div class="ctrl">
+    <button class="btn" id="bStep">Run next probe</button>
+    <button class="btn alt" id="bAuto">Auto-run</button>
+    <button class="btn alt" id="bReveal">Reveal ground truth</button>
+    <button class="btn alt" id="bReset">Reset</button>
+  </div>
+  <div class="readout" id="status">No probes asked yet. 66 suspect pairs (any of the 12 could equal any other).</div>
+
+  <div class="grid2" style="margin-top:14px">
+    <div>
+      <h4 style="margin-top:6px">The audition (why it chose what it chose)</h4>
+      <table class="dec" id="decTable">
+        <thead><tr><th>probe</th><th>cost</th><th>pairs split</th><th>split/cost</th><th>verdict</th></tr></thead>
+        <tbody><tr><td colspan="5" class="why">press "Run next probe" to see the audition</td></tr></tbody>
+      </table>
+      <h4 style="margin-top:18px">Suspect pairs vs. money spent</h4>
+      <canvas class="chart" id="ambChart" width="860" height="300"></canvas>
+    </div>
+    <div>
+      <h4 style="margin-top:6px">Current families (conjectured)</h4>
+      <div class="clusters" id="cluView"></div>
+      <h4 style="margin-top:18px">Branch &amp; bound payoff</h4>
+      <div class="meter">
+        <div class="mlabel"><span>brute force: prove all 12</span><span id="bruteN"></span></div>
+        <div class="mbar"><div class="mfill brute" id="bruteBar" style="width:100%"></div></div>
+      </div>
+      <div class="meter">
+        <div class="mlabel"><span>toolkit: prove 1 per family</span><span id="toolN"></span></div>
+        <div class="mbar"><div class="mfill tool" id="toolBar" style="width:10%"></div></div>
+      </div>
+      <div class="savings" id="savings"></div>
+      <div class="small" id="riskNote" style="margin-top:6px"></div>
+    </div>
+  </div>
+
+  <h4 style="margin-top:18px">Engine log</h4>
+  <div class="log" id="log"><div>Engine idle. The maze is fully fogged.</div></div>
+</div>
+
+<div class="youbox"><span class="k">What to notice</span>
+  <p style="margin:8px 0 0">The engine never reaches for the expensive X-ray (the <i>spectrum</i>, cost 10).
+  Three cheap questions &mdash; total cost 6 &mdash; fully separate the cast. The fancy invariant stays
+  on the shelf because the cheapskate rule never needed it. <b>Laziness here is a feature:</b>
+  it's the same instinct as proving the easy member of a family.</p>
+</div>
+
+<h2>3 &middot; The trap: the expensive X-ray that lies</h2>
+<p>Now the punchline that keeps the whole project honest. The spectrum &mdash; the most expensive,
+most prestigious question on the menu &mdash; has a famous blind spot: <b>two genuinely different graphs
+can share the exact same spectrum</b> (Schwenk, 1973 <span class="pill p-star">established</span>).
+Our cast contains such a pair: the <b>star</b> and the <b>square-plus-a-loner</b>.</p>
+<p>A naive engine that worships the big invariant merges them: a <b>false merge</b>. In Miller's-Conjecture
+language: it looks like an arch but it's a balanced pencil. Watch it happen, then watch a 2-unit question kill it.</p>
+
+<div class="demo">
+  <h4>Spectrum-first (naive) vs. one cheap follow-up</h4>
+  <div class="ctrl">
+    <button class="btn warn" id="tHammer">1 &middot; Probe with the X-ray only (spectrum, cost 10)</button>
+    <button class="btn" id="tFix" disabled>2 &middot; Add one cheap question (degree list, cost 2)</button>
+    <button class="btn alt" id="tReset">Reset</button>
+  </div>
+  <div class="readout" id="tStatus">The naive engine trusts one big probe. Ground truth is shown here so you can watch it being wrong.</div>
+  <div class="clusters" id="tCluView" style="margin-top:12px"></div>
+</div>
+
+<div class="wall"><span class="k">Why this matters</span>
+  <p style="margin:8px 0 0">Signature collision is <b>evidence</b>, never <b>proof</b>. No finite set of questions
+  can ever fully rule out an impostor (that's Chaitin/undecidability, and it is permanent). The engine's job is to
+  drive the risk down cheaply and <i>report it</i> &mdash; the human supplies the actual proof of sameness.
+  Tool proposes, human disposes.</p>
+</div>
+
+<h2>4 &middot; The payoff, in one sentence</h2>
+<p class="lead">On this cast the smart engine spent <b>6</b> where the naive one spent <b>10</b>, made
+<b>zero false merges</b> where the naive one made a famous one, and cut the proving bill from
+<b>74 to 16</b> &mdash; a <b>78% saving</b> &mdash; by proving one cheap representative per family.</p>
+
+<div class="honest"><span class="k">Honest fine print</span>
+  <ul style="margin:8px 0 0;padding-left:20px">
+    <li><b>The engine conjectures; it never proves.</b> Every family is a hypothesis until a human exhibits the actual mapping.</li>
+    <li><b>Proof costs were hand-assigned</b> for this demo. Real "how hard is this to prove" is itself often unknowable; savings figures inherit that caveat.</li>
+    <li><b>Soundness was checkable here only because we planted the answers.</b> On real problems you manage risk with more probes and calibrated confidence &mdash; never certainty.</li>
+    <li>The probes themselves (edge counts, degree lists, spectra) are <span class="pill p-star">textbook invariants</span>. The cheapskate <i>orchestration</i> &mdash; audition every question, buy the best split-per-cost, stop when nothing splits, then prove one per family &mdash; is the tool. <span class="pill p-you">your idea</span></li>
+  </ul>
+</div>
+
+<h2>Where this goes next</h2>
+<p>Graphs are the training wheels. The same loop works on <b>anything probeable</b>: integer sequences,
+knots, finite groups, modular arithmetic &mdash; and, the real prize, <b>across</b> domains: a cyclic group,
+a cycle graph and clock arithmetic answering abstract questions identically, landing in one family. That's
+"category theory without needing the category" &mdash; the engine discovers the bridge instead of being told it.</p>
+<p class="small">Built as part of the Miller's Conjecture project &middot; see
+<a href="Millers-Conjecture-ZeroToHero.html">Zero to Hero</a> for the framework that led here.</p>
+
+</div><!-- /wrap -->
+
+<script>
+/* ================= palette (shared look with ZeroToHero) ================= */
+const C={
+  ink:'#1d302a', dim:'#5d7068', line:'#b9cfc2', grid:'#dce8e1', axis:'#9fbcab',
+  accent:'#2c7fa6', accent2:'#bf7d34', good:'#2e8b57', bad:'#c24a39'
+};
+/* red is reserved for FALSE MERGE — never a normal family color */
+const CLUSTER_COLORS=['#2c7fa6','#bf7d34','#2e8b57','#8a5fa0','#1f8a8a','#a06c2e',
+                      '#4a6fa5','#7d8f84','#b85c79','#5e8c3a','#946bb3','#3a6b5e'];
+
+/* ================= graph machinery (ported from equivalence-engine.ts) ================= */
+function eig(A){
+  const n=A.length,a=A.map(r=>r.slice());
+  for(let s=0;s<100;s++){
+    let off=0;
+    for(let p=0;p<n;p++)for(let q=p+1;q<n;q++)off+=a[p][q]**2;
+    if(off<1e-18)break;
+    for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){
+      if(Math.abs(a[p][q])<1e-15)continue;
+      const th=(a[q][q]-a[p][p])/(2*a[p][q]);
+      const t=Math.sign(th||1)/(Math.abs(th)+Math.sqrt(th*th+1));
+      const c=1/Math.sqrt(t*t+1),sn=t*c;
+      for(let i=0;i<n;i++){const ip=a[i][p],iq=a[i][q];a[i][p]=c*ip-sn*iq;a[i][q]=sn*ip+c*iq;}
+      for(let i=0;i<n;i++){const pi=a[p][i],qi=a[q][i];a[p][i]=c*pi-sn*qi;a[q][i]=sn*pi+c*qi;}
+    }
+  }
+  return a.map((r,i)=>r[i]).sort((x,y)=>x-y);
+}
+function tri(A){const n=A.length;let tr=0;
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++)for(let k=0;k<n;k++)tr+=A[i][j]*A[j][k]*A[k][i];
+  return tr/6;}
+function G(n,e){const A=Array.from({length:n},()=>new Array(n).fill(0));
+  for(const[u,v]of e){A[u][v]=1;A[v][u]=1;}return A;}
+function relabel(A,p){const n=A.length,B=Array.from({length:n},()=>new Array(n).fill(0));
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++)B[p[i]][p[j]]=A[i][j];return B;}
+
+const PROBES=[
+  {name:'vertexCount', cost:1,  plain:'how many dots?',            sig:A=>''+A.length},
+  {name:'edgeCount',   cost:1,  plain:'how many lines?',           sig:A=>''+A.flat().reduce((s,v)=>s+v,0)/2},
+  {name:'degreeSeq',   cost:2,  plain:'list of dot-degrees',       sig:A=>A.map(r=>r.reduce((s,v)=>s+v,0)).sort((x,y)=>y-x).join('.')},
+  {name:'triangleCnt', cost:3,  plain:'how many triangles inside?',sig:A=>''+tri(A)},
+  {name:'spectrum',    cost:10, plain:'the expensive X-ray',       sig:A=>eig(A).map(v=>(Math.abs(v)<1e-9?0:v).toFixed(2)).join(',')},
+];
+
+const STAR=G(5,[[0,1],[0,2],[0,3],[0,4]]);
+const C4K1=G(5,[[0,1],[1,2],[2,3],[3,0]]);
+const C5  =G(5,[[0,1],[1,2],[2,3],[3,4],[4,0]]);
+const C6  =G(6,[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0]]);
+const TWOC3=G(6,[[0,1],[1,2],[2,0],[3,4],[4,5],[5,3]]);
+const OBJ=[
+  {id:'P1', def:'star (1 hub, 4 spokes)',  A:STAR,                          cost:9,  truth:'STAR'},
+  {id:'P2', def:'star, relabeled',         A:relabel(STAR,[3,0,4,1,2]),     cost:7,  truth:'STAR'},
+  {id:'P3', def:'square + a loner',        A:C4K1,                          cost:3,  truth:'SQ+1'},
+  {id:'P4', def:'square + loner, relbl',   A:relabel(C4K1,[2,4,0,1,3]),     cost:11, truth:'SQ+1'},
+  {id:'P5', def:'hexagon ring',            A:C6,                            cost:8,  truth:'HEX'},
+  {id:'P6', def:'hexagon, relabeled',      A:relabel(C6,[2,5,0,3,1,4]),     cost:4,  truth:'HEX'},
+  {id:'P7', def:'two triangles',           A:TWOC3,                         cost:6,  truth:'2TRI'},
+  {id:'P8', def:'two triangles, relbl',    A:relabel(TWOC3,[4,0,5,1,3,2]),  cost:2,  truth:'2TRI'},
+  {id:'P9', def:'pentagon ring',           A:C5,                            cost:8,  truth:'PENT'},
+  {id:'P10',def:'pentagon, relabeled',     A:relabel(C5,[1,3,0,4,2]),       cost:2,  truth:'PENT'},
+  {id:'P11',def:'star, relabeled again',   A:relabel(STAR,[4,3,2,1,0]),     cost:5,  truth:'STAR'},
+  {id:'P12',def:'two triangles, relbl 2',  A:relabel(TWOC3,[2,0,3,1,4,5]),  cost:9,  truth:'2TRI'},
+];
+const BRUTE=OBJ.reduce((s,o)=>s+o.cost,0); // 74
+
+function clustersFor(applied){
+  const g={};
+  OBJ.forEach(o=>{
+    const k=applied.map(p=>p.sig(o.A)).join('§');
+    (g[k]||(g[k]=[])).push(o);
+  });
+  return Object.values(g).map(c=>c.slice().sort((a,b)=>+a.id.slice(1)-+b.id.slice(1)));
+}
+const ambiguity=cs=>cs.reduce((s,c)=>s+c.length*(c.length-1)/2,0);
+const toolkitWork=cs=>cs.reduce((s,c)=>s+Math.min(...c.map(o=>o.cost)),0);
+
+/* ================= drawing the cast ================= */
+function drawGraph(cv,A){
+  const ctx=cv.getContext('2d'),W=cv.width,H=cv.height,n=A.length;
+  ctx.clearRect(0,0,W,H);
+  const cx=W/2,cy=H/2,r=Math.min(W,H)*0.36;
+  const pos=[];
+  for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;pos.push([cx+r*Math.cos(a),cy+r*Math.sin(a)]);}
+  ctx.strokeStyle=C.dim;ctx.lineWidth=2.2;
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(A[i][j]){
+    ctx.beginPath();ctx.moveTo(pos[i][0],pos[i][1]);ctx.lineTo(pos[j][0],pos[j][1]);ctx.stroke();
+  }
+  for(let i=0;i<n;i++){
+    ctx.beginPath();ctx.arc(pos[i][0],pos[i][1],7,0,7);
+    ctx.fillStyle=C.accent;ctx.fill();
+    ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+  }
+}
+const castEl=document.getElementById('cast');
+OBJ.forEach(o=>{
+  const d=document.createElement('div');d.className='obj';d.id='card_'+o.id;
+  d.innerHTML='<canvas width="200" height="150"></canvas>'+
+    '<div class="oid">'+o.id+'</div><div class="odef">'+o.def+'</div>'+
+    '<div><span class="ocost">proof cost '+o.cost+'</span> <span class="otruth">truth: '+o.truth+'</span></div>';
+  castEl.appendChild(d);
+  drawGraph(d.querySelector('canvas'),o.A);
+});
+
+/* ================= cluster rendering (shared) ================= */
+function renderClusters(container,cs,opts){
+  opts=opts||{};
+  container.innerHTML='';
+  cs.forEach((c,i)=>{
+    const col=CLUSTER_COLORS[i%CLUSTER_COLORS.length];
+    const box=document.createElement('div');box.className='clu';
+    box.style.borderColor=col;
+    const truths=new Set(c.map(o=>o.truth));
+    const mixed=truths.size>1;
+    if(opts.showTruth&&mixed){box.classList.add('mixed');box.style.borderColor='var(--bad)';}
+    const cheapest=Math.min(...c.map(o=>o.cost));
+    let chips='';
+    c.forEach(o=>{
+      const isProve=o.cost===cheapest;
+      chips+='<span class="chip '+(c.length>1?(isProve?'prove':'freebie'):'')+'" title="'+o.def+'">'+o.id+
+        '<span style="opacity:.7">&middot;'+o.cost+'</span></span>';
+    });
+    let verdict='';
+    if(opts.showTruth){
+      verdict='<div class="verdict '+(mixed?'v-bad':'v-good')+'">'+
+        (mixed?'FALSE MERGE: '+[...truths].join(' + '):'pure: '+[...truths][0])+'</div>';
+    }
+    box.innerHTML='<div class="ctitle" style="color:'+col+'">family '+(i+1)+
+      (c.length>1?' &middot; prove cheapest, rest free':'')+'</div>'+
+      '<div class="chips">'+chips+'</div>'+verdict;
+    container.appendChild(box);
+  });
+}
+function colorCast(cs){
+  cs.forEach((c,i)=>{
+    const col=CLUSTER_COLORS[i%CLUSTER_COLORS.length];
+    c.forEach(o=>{
+      const card=document.getElementById('card_'+o.id);
+      card.style.borderColor=col;
+      card.style.boxShadow='0 0 0 1px '+col+'22';
+    });
+  });
+}
+
+/* ================= the main lab ================= */
+let used=[],history=[{cost:0,amb:66}],finished=false,autoTimer=null,revealed=false;
+const $=id=>document.getElementById(id);
+
+function fmt(n){return Math.round(n*100)/100}
+function logLine(html,cls){
+  const l=$('log'),d=document.createElement('div');
+  if(cls)d.className=cls;d.innerHTML=html;l.appendChild(d);l.scrollTop=l.scrollHeight;
+}
+function updateMeters(cs){
+  const tw=toolkitWork(cs),amb=ambiguity(cs);
+  $('bruteN').textContent=BRUTE+' units';
+  $('toolN').textContent=tw+' units';
+  $('toolBar').style.width=(100*tw/BRUTE)+'%';
+  const pct=Math.round(100*(1-tw/BRUTE));
+  $('savings').innerHTML='conjectured saving: <b>'+pct+'%</b> ('+BRUTE+' &rarr; '+tw+')';
+  $('riskNote').innerHTML=amb>9
+    ?'<span class="v-bad">risk:</span> '+amb+' suspect pairs still unverified &mdash; cheap-looking is not the same as safe.'
+    :(finished?'<span class="v-good">engine stopped:</span> the 9 remaining pairs are the conjectured equivalences (and here, all 9 are real).':amb+' suspect pairs remain.');
+}
+function drawChart(){
+  const cv=$('ambChart'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  ctx.clearRect(0,0,W,H);
+  const padL=58,padB=42,padT=18,padR=16;
+  const maxX=18,maxY=70;
+  const X=c=>padL+(W-padL-padR)*c/maxX;
+  const Y=a=>H-padB-(H-padB-padT)*a/maxY;
+  ctx.strokeStyle=C.grid;ctx.lineWidth=1;
+  ctx.font='13px Consolas,monospace';ctx.fillStyle=C.dim;
+  for(let a=0;a<=70;a+=10){ctx.beginPath();ctx.moveTo(padL,Y(a));ctx.lineTo(W-padR,Y(a));ctx.stroke();
+    ctx.fillText(a,padL-30,Y(a)+4);}
+  for(let c=0;c<=18;c+=3){ctx.beginPath();ctx.moveTo(X(c),padT);ctx.lineTo(X(c),H-padB);ctx.stroke();
+    ctx.fillText(c,X(c)-4,H-padB+18);}
+  ctx.fillStyle=C.dim;
+  ctx.fillText('probe cost spent',W/2-50,H-8);
+  ctx.save();ctx.translate(14,H/2+40);ctx.rotate(-Math.PI/2);ctx.fillText('suspect pairs',0,0);ctx.restore();
+  ctx.strokeStyle=C.accent;ctx.lineWidth=3;ctx.beginPath();
+  history.forEach((h,i)=>{i?ctx.lineTo(X(h.cost),Y(h.amb)):ctx.moveTo(X(h.cost),Y(h.amb));});
+  ctx.stroke();
+  history.forEach(h=>{
+    ctx.beginPath();ctx.arc(X(h.cost),Y(h.amb),5,0,7);
+    ctx.fillStyle=C.accent;ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle=C.ink;ctx.fillText(h.amb,X(h.cost)+8,Y(h.amb)-8);
+  });
+}
+function refresh(){
+  const cs=clustersFor(used);
+  renderClusters($('cluView'),cs,{showTruth:revealed});
+  colorCast(cs);updateMeters(cs);drawChart();
+}
+function step(){
+  if(finished)return;
+  const cs=clustersFor(used),amb=ambiguity(cs);
+  const cands=PROBES.filter(p=>!used.includes(p)).map(p=>{
+    const hyp=ambiguity(clustersFor([...used,p]));
+    return {p,gain:amb-hyp,ratio:(amb-hyp)/p.cost};
+  });
+  let best=null;
+  cands.forEach(c=>{if(c.gain>0&&(!best||c.ratio>best.ratio))best=c;});
+  const tb=$('decTable').querySelector('tbody');tb.innerHTML='';
+  cands.sort((a,b)=>b.ratio-a.ratio).forEach(c=>{
+    const tr=document.createElement('tr');
+    tr.className=best&&c.p===best.p?'chosen':(c.gain===0?'dead':'');
+    tr.innerHTML='<td>'+c.p.name+'<div class="why">'+c.p.plain+'</div></td><td>'+c.p.cost+'</td>'+
+      '<td>'+c.gain+'</td><td>'+fmt(c.ratio)+'</td>'+
+      '<td>'+(best&&c.p===best.p?'CHOSEN':(c.gain===0?'splits nothing':'passed over'))+'</td>';
+    tb.appendChild(tr);
+  });
+  if(!best){
+    finished=true;
+    $('bStep').disabled=true;
+    if(autoTimer){clearInterval(autoTimer);autoTimer=null;$('bAuto').textContent='Auto-run';}
+    const spent=used.reduce((s,p)=>s+p.cost,0);
+    $('status').innerHTML='<span class="v-good">STOPPED.</span> No remaining question splits anything. '+
+      'Probes used: '+used.map(p=>p.name).join(', ')+' (total cost '+spent+'). '+
+      ambiguity(clustersFor(used))+' surviving pairs = the conjectured equivalences. The spectrum was never needed.';
+    logLine('STOP: no probe splits anything more. Surviving pairs are now CONJECTURED equivalences.','lgood');
+    logLine('Audit: smart total cost '+spent+' vs the single big probe at 10 - and (press Reveal) zero false merges.','lgood');
+    refresh();return;
+  }
+  used.push(best.p);
+  const csNew=clustersFor(used),ambNew=ambiguity(csNew);
+  history.push({cost:used.reduce((s,p)=>s+p.cost,0),amb:ambNew});
+  $('status').innerHTML='Asked <b>'+best.p.name+'</b> ("'+best.p.plain+'", cost '+best.p.cost+'): split <b>'+
+    best.gain+'</b> suspect pairs. '+ambNew+' pairs remain across '+csNew.length+' families.';
+  logLine('PICK '+best.p.name+' (cost '+best.p.cost+'): best split-per-cost = '+fmt(best.ratio)+
+    '. Suspect pairs '+amb+' &rarr; '+ambNew+'.','lpick');
+  refresh();
+}
+$('bStep').onclick=step;
+$('bAuto').onclick=()=>{
+  if(autoTimer){clearInterval(autoTimer);autoTimer=null;$('bAuto').textContent='Auto-run';return;}
+  $('bAuto').textContent='Pause';
+  autoTimer=setInterval(()=>{finished?($('bAuto').textContent='Auto-run',clearInterval(autoTimer),autoTimer=null):step();},1300);
+};
+$('bReveal').onclick=()=>{
+  revealed=!revealed;
+  document.getElementById('castWrap').classList.toggle('revealed',revealed);
+  document.querySelector('.demo .grid2 > div:nth-child(2)').classList.toggle('revealed',revealed);
+  $('bReveal').textContent=revealed?'Hide ground truth':'Reveal ground truth';
+  const cs=clustersFor(used);
+  if(revealed){
+    const sound=cs.every(c=>new Set(c.map(o=>o.truth)).size===1);
+    logLine('TRUTH REVEALED: '+(sound?'all current families are pure - zero false merges.':'impure family detected!'),
+      sound?'lgood':'lbad');
+  }
+  refresh();
+};
+$('bReset').onclick=()=>{
+  used=[];history=[{cost:0,amb:66}];finished=false;
+  if(autoTimer){clearInterval(autoTimer);autoTimer=null;$('bAuto').textContent='Auto-run';}
+  $('bStep').disabled=false;
+  $('status').textContent='No probes asked yet. 66 suspect pairs (any of the 12 could equal any other).';
+  $('decTable').querySelector('tbody').innerHTML='<tr><td colspan="5" class="why">press "Run next probe" to see the audition</td></tr>';
+  $('log').innerHTML='<div>Engine idle. The maze is fully fogged.</div>';
+  refresh();
+};
+
+/* ================= the trap demo ================= */
+const tClu=$('tCluView');
+let trapUsed=[];
+function trapRender(){
+  const cs=clustersFor(trapUsed);
+  tClu.parentElement.classList.add('revealed');
+  renderClusters(tClu,cs,{showTruth:true});
+}
+$('tHammer').onclick=()=>{
+  trapUsed=[PROBES.find(p=>p.name==='spectrum')];
+  trapRender();
+  const cs=clustersFor(trapUsed);
+  const bad=cs.filter(c=>new Set(c.map(o=>o.truth)).size>1).length;
+  $('tStatus').innerHTML='<span class="v-bad">FALSE MERGE.</span> Cost 10 spent, and the star family and the '+
+    'square-plus-loner family share an identical spectrum (Schwenk’s cospectral mates) &mdash; '+
+    bad+' impure family glows red. The X-ray cannot tell them apart. Ever.';
+  $('tFix').disabled=false;
+};
+$('tFix').onclick=()=>{
+  trapUsed=[PROBES.find(p=>p.name==='spectrum'),PROBES.find(p=>p.name==='degreeSeq')];
+  trapRender();
+  $('tStatus').innerHTML='<span class="v-good">FIXED.</span> The 2-unit degree-list question separates them instantly '+
+    '(a star has a dot of degree 4; the square does not). Total spent: 12 &mdash; double what the smart engine paid '+
+    'for the same families, and it needed the rescue. Cheap-and-adaptive beat big-and-blind.';
+};
+$('tReset').onclick=()=>{
+  trapUsed=[];trapRender();$('tFix').disabled=true;
+  $('tStatus').textContent='The naive engine trusts one big probe. Ground truth is shown here so you can watch it being wrong.';
+};
+
+/* ================= boot ================= */
+refresh();
+trapRender();
+</script>
+</body>
+</html>
