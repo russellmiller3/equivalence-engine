@@ -139,6 +139,24 @@
   .youbox .k{color:#1f5e80;font-size:12px;letter-spacing:2px;text-transform:uppercase}
   .honest{border:1px solid #e3c9b8;background:#faf2ea;border-radius:12px;padding:16px 20px;margin:24px 0}
   .honest .k{color:#9e3b29;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+
+  /* gauntlet scoreboard */
+  .gauntlet{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:14px}
+  .gcard{background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;position:relative}
+  .gcard .ghit{position:absolute;top:12px;right:14px;font-family:var(--mono);font-size:12px;font-weight:700;
+    color:#fff;background:var(--good);border-radius:6px;padding:2px 8px}
+  .gcard h5{margin:0 0 6px;font-size:15px;color:var(--accent)}
+  .gcard p{margin:6px 0;font-size:13.5px;line-height:1.55;color:#2c4a3e}
+  .gcard .gnum{font-family:var(--mono);font-size:12.5px;color:var(--dim)}
+  .bridge{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;margin:16px 0}
+  .bnode{background:var(--panel);border:2px solid var(--accent);border-radius:10px;padding:8px 14px;
+    font-size:13.5px;text-align:center;font-family:var(--mono)}
+  .bnode small{display:block;font-family:inherit;color:var(--dim);font-size:11px}
+  .barrow{font-size:20px;color:var(--accent2);font-weight:700}
+  .bfamily{background:#e3f0e8;border:2px solid var(--good);border-radius:12px;padding:10px 16px;
+    font-size:14px;font-weight:700;color:#1f6b41;text-align:center}
+  .planrow{font-family:var(--mono);font-size:14px;background:var(--panel2);border:1px solid var(--line);
+    border-radius:10px;padding:12px 16px;margin:10px 0;line-height:1.9}
 </style>
 </head>
 <body>
@@ -272,6 +290,75 @@ language: it looks like an arch but it's a balanced pencil. Watch it happen, the
     <li><b>Proof costs were hand-assigned</b> for this demo. Real "how hard is this to prove" is itself often unknowable; savings figures inherit that caveat.</li>
     <li><b>Soundness was checkable here only because we planted the answers.</b> On real problems you manage risk with more probes and calibrated confidence &mdash; never certainty.</li>
     <li>The probes themselves (edge counts, degree lists, spectra) are <span class="pill p-star">textbook invariants</span>. The cheapskate <i>orchestration</i> &mdash; audition every question, buy the best split-per-cost, stop when nothing splits, then prove one per family &mdash; is the tool. <span class="pill p-you">your idea</span></li>
+  </ul>
+</div>
+
+<h2>5 &middot; While you slept: the engine left the nursery</h2>
+<p class="lead">Everything above is the trainer maze. Overnight the engine climbed three rungs:
+it crossed <b>domains</b>, learned to state its <b>confidence</b>, got honest about
+<b>proof economics</b> &mdash; and then ran the credibility gauntlet: rediscover equivalences
+that belong to mathematics, not to us. <b>Five verdicts, five hits.</b></p>
+
+<h3>The cross-domain bridge</h3>
+<p>A pentagon network, an abstract mod-5 addition table, and a scrambled "clock arithmetic" table
+are three different <i>kinds</i> of object from three different fields. Each group exposes its natural
+picture (its Cayley skeleton); the engine probes the pictures &mdash; and they collide:</p>
+<div class="bridge">
+  <span class="bnode">pentagon graph<small>graph theory</small></span>
+  <span class="barrow">&rarr;</span>
+  <span class="bnode">Z5 table &times;2<small>abstract algebra</small></span>
+  <span class="barrow">&rarr;</span>
+  <span class="bnode">clock mod 5<small>arithmetic</small></span>
+  <span class="barrow">&rArr;</span>
+  <span class="bfamily">ONE family<br><span style="font-weight:400;font-size:12px">held by the skeleton spectrum alone &mdash; not by size</span></span>
+</div>
+<p class="small">This is the "category theory without naming the category" move: the engine was never told
+graphs and groups correspond &mdash; the functor sits in the probe dictionary, and the engine discovers
+<i>which</i> objects collide under it. It also caught the catch: Z4 and the Klein group share that same
+square skeleton while being genuinely different groups &mdash; a 2-unit element-order probe split them.</p>
+
+<h3>The gauntlet scoreboard</h3>
+<div class="gauntlet">
+  <div class="gcard"><span class="ghit">HIT</span><h5>G1 &middot; the Catalan family</h5>
+    <p>Five different species &mdash; lattice paths, binary trees, polygon cuttings, non-crossing handshakes,
+    pattern-avoiding shuffles &mdash; each counted by its <i>own</i> brute algorithm. The engine merged exactly
+    those five and nothing else.</p>
+    <p class="gnum">1 probe, cost 2 &middot; rejected Bell numbers, which agree on FOUR terms (1,1,2,5,15 vs 14) by pure accident</p></div>
+  <div class="gcard"><span class="ghit">HIT</span><h5>G2 &middot; groups of order 8</h5>
+    <p>All five species, scrambled twice each, exactly re-paired. The famous twins D4 and Q8 tie on every
+    cheap question &mdash; the engine bought the one probe that splits them, and no more.</p>
+    <p class="gnum">2 probes, cost 4 &middot; split: element orders 1.2.2.2.2.2.4.4 vs 1.2.4.4.4.4.4.4</p></div>
+  <div class="gcard"><span class="ghit">HIT</span><h5>G3 &middot; groups of order 12</h5>
+    <p>Same story one floor up: Z12, Z6&times;Z2, the rotation group A4, hexagon symmetries D6, and the
+    dicyclic group. D6-vs-dicyclic tie on three sophisticated probes; element orders break it.</p>
+    <p class="gnum">2 probes, cost 4 &middot; 10 scrambled tables &rarr; 5 exact classes</p></div>
+  <div class="gcard"><span class="ghit">HIT</span><h5>G4a &middot; Fibonacci, exact</h5>
+    <p>Domino tilings and 1-2 compositions merged. The bitstring count that runs <i>two steps ahead</i>
+    (same family, shifted indexing) was correctly KEPT OUT &mdash; it is literally a different sequence.</p>
+    <p class="gnum">1 probe, cost 1 &middot; the offset lesson</p></div>
+  <div class="gcard"><span class="ghit">HIT</span><h5>G4b &middot; Fibonacci, same dynamics</h5>
+    <p>Switch to shift-blind probes (recurrence shape, growth rate) and the family honestly reunites &mdash;
+    including Lucas, which truly shares the dynamics with a different seed. One cast, two granularities,
+    both exactly right.</p>
+    <p class="gnum">1 probe, cost 3 &middot; "not the same sequence; same dynamics"</p></div>
+  <div class="gcard"><span class="ghit">NEW</span><h5>Confidence &amp; honest economics</h5>
+    <p>Every family now carries <b>evidence bits</b> (the Schwenk trap scores 2.1 bits vs 7.8 for real families
+    &mdash; flagged weak, correctly). And proof transfer is no longer "free": with honest asymmetric reduction
+    costs, the best member to prove FIRST flipped from the cheapest one to the textbook hub.</p>
+    <p class="gnum">Catalan plan: prove TREES (6) + 4 reductions = 14, vs 36 brute &middot; old claim of "4" retired</p></div>
+</div>
+
+<div class="planrow"><b>The honest proof plan, drawn:</b>&nbsp;&nbsp;
+  TREES &rarr; paths (1) &nbsp;&middot;&nbsp; TREES &rarr; polygons (2) &nbsp;&middot;&nbsp;
+  TREES &rarr; handshakes (2) &nbsp;&middot;&nbsp; TREES &rarr; shuffles (3)
+  &nbsp;&nbsp;|&nbsp;&nbsp; prove the hub once, fan out along the cheapest one-way bridges.</div>
+
+<div class="honest"><span class="k">Honest fine print, overnight edition</span>
+  <ul style="margin:8px 0 0;padding-left:20px">
+    <li><b>5/5 is a first pass, not "reliability."</b> Casts were small and we picked the line-ups (the equivalences themselves are mathematics' own).</li>
+    <li><b>Nothing here is new mathematics.</b> Catalan bijections and the order-8 classification are textbook. What's shown: the loop rediscovers them mechanically, cheaply, with calibrated doubt.</li>
+    <li><b>Reduction and proof costs are hand-assigned demo numbers.</b> The root-flip phenomenon is real math (cheapest arborescence); the specific numbers are not.</li>
+    <li>One calibration test <b>failed honestly</b>: with only 5 terms of evidence, the famous circle-regions coincidence (1,2,4,8,16,31&hellip;) is mathematically indistinguishable from a true family &mdash; the engine said "moderate, don't trust" for both, which is the correct epistemic state. Full numbers in PROGRESS-LOG.md.</li>
   </ul>
 </div>
 
