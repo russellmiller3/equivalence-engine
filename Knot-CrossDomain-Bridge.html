@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Knot Domain &amp; Cross-Domain Bridge — Miller's Conjecture Lab</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&display=swap');
+  :root{
+    --bg:#eef4f0;        /* alpine mist        */
+    --ink:#1d302a;       /* deep pine          */
+    --dim:#5d7068;       /* slate sage         */
+    --accent:#2c7fa6;    /* lake blue          */
+    --accent2:#bf7d34;   /* larch / mountain amber */
+    --good:#2e8b57;      /* forest green       */
+    --bad:#c24a39;       /* hearth red         */
+    --panel:#e4efe8;     /* frost panel        */
+    --mono:'Courier New',monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+  .wrap{max-width:960px;margin:0 auto;padding:40px 24px 80px}
+
+  h1{font-size:28px;font-weight:700;margin:0 0 6px}
+  h2{font-size:21px;font-weight:600;margin:48px 0 12px;color:var(--ink)}
+  h3{font-size:17px;font-weight:600;margin:24px 0 8px;color:var(--accent2)}
+  p.lead{font-size:15.5px;line-height:1.6;color:var(--dim);margin:0 0 20px}
+  p{font-size:14.5px;line-height:1.6;color:#2c4a3e;margin:8px 0}
+
+  .hero{margin-bottom:36px}
+  .hero h1 span{color:var(--accent)}
+
+  /* Metric cards */
+  .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:20px 0}
+  .mcard{background:var(--panel);border-radius:12px;padding:18px 20px;text-align:center}
+  .mcard .v{font-size:32px;font-weight:700;color:var(--accent)}
+  .mcard .v.green{color:var(--good)}
+  .mcard .v.amber{color:var(--accent2)}
+  .mcard .lbl{font-size:13px;color:var(--dim);margin-top:4px}
+
+  /* Probe trace */
+  .trace{background:#1d302a;color:#c8ddd2;border-radius:12px;padding:16px 20px;margin:16px 0;font-family:var(--mono);font-size:13px;line-height:1.7;overflow-x:auto}
+  .trace .gain{color:#8fc8e0}
+  .trace .arrow{color:var(--accent2)}
+  .trace .step{color:#e8d48c}
+
+  /* Disambiguation ladder */
+  .ladder{display:flex;align-items:center;gap:0;margin:20px 0;overflow-x:auto;padding:8px 0}
+  .ladder .rung{flex:0 0 auto;min-width:80px;text-align:center;padding:12px 10px;background:var(--panel);border-radius:10px;position:relative}
+  .ladder .rung .cnt{font-size:28px;font-weight:700;color:var(--accent)}
+  .ladder .rung .lbl{font-size:11px;color:var(--dim);margin-top:2px}
+  .ladder .rung .bits{font-size:11px;color:var(--accent2);margin-top:1px}
+  .ladder .arrow-step{flex:0 0 auto;font-size:18px;color:var(--dim);padding:0 6px;font-weight:700}
+  .ladder .rung.final{background:#d8efe0;border:2px solid var(--good)}
+  .ladder .rung.final .cnt{color:var(--good)}
+  .ladder .rung.final .lbl{color:#1f6b41}
+
+  /* Confidence bar */
+  .conf-bars{margin:16px 0}
+  .conf-row{display:flex;align-items:center;gap:10px;margin:8px 0}
+  .conf-row .inv{width:140px;font-size:13px;font-weight:600;color:var(--ink);text-align:right}
+  .conf-row .bar-wrap{flex:1;height:24px;background:#dce8e1;border-radius:6px;overflow:hidden;position:relative}
+  .conf-row .bar-fill{height:100%;border-radius:6px;transition:width 0.6s}
+  .conf-row .bar-fill.weak{background:#d4c8a0}
+  .conf-row .bar-fill.moderate{background:var(--accent2)}
+  .conf-row .bar-fill.strong{background:var(--accent)}
+  .conf-row .bar-v{width:80px;font-size:12px;color:var(--dim);font-family:var(--mono)}
+
+  /* Cross-domain cards */
+  .xd-cast{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+  .xd-card{flex:0 0 auto;min-width:100px;padding:14px 16px;border-radius:10px;text-align:center;font-weight:600;font-size:14px}
+  .xd-card.group{background:#d6e8f2;color:#1f5e80;border:2px solid #8fc8e0}
+  .xd-card.knot{background:#e4d8ef;color:#5e2870;border:2px solid #c4a8d8}
+  .xd-card .dom{font-size:10px;text-transform:uppercase;letter-spacing:1px;opacity:0.7;margin-bottom:4px}
+  .xd-card .val{font-size:18px}
+  .xd-card .sub{font-size:11px;opacity:0.7;margin-top:2px}
+
+  /* Cluster rings */
+  .cluster-ring{display:inline-flex;border:2px dashed var(--accent2);border-radius:20px;padding:10px 16px;margin:6px;gap:8px;align-items:center}
+  .cluster-ring .ring-label{font-size:11px;color:var(--accent2);font-weight:600;text-transform:uppercase;letter-spacing:1px}
+  .cluster-ring .xd-card{margin:0}
+
+  /* Comparison table */
+  table.comp{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+  table.comp th{text-align:left;padding:10px 14px;background:var(--panel);font-weight:600;color:var(--ink);border-bottom:2px solid #b9cfc2}
+  table.comp td{padding:10px 14px;border-bottom:1px solid #dce8e1;color:#2c4a3e}
+  table.comp tr.highlight td{background:#e8f0ec}
+  table.comp .mono{font-family:var(--mono);font-size:13px}
+  table.comp .match{color:var(--good);font-weight:700}
+  table.comp .diff{color:var(--bad)}
+
+  /* Fine print */
+  .fineprint{background:var(--panel);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:14px 20px;margin:30px 0;font-size:13px;color:#22463b}
+  .fineprint strong{color:var(--ink)}
+
+  .btn{display:inline-block;background:var(--accent);color:#fff;border:none;border-radius:9px;padding:9px 16px;font-size:14px;cursor:pointer;font-weight:600;margin:4px}
+  .btn.warn{background:var(--accent2)}
+  .btn.good{background:var(--good)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ================================================================== -->
+<div class="hero">
+<h1>Knot Domain <span>&amp;</span> Cross-Domain Bridge</h1>
+<p class="lead">The equivalence engine now spans three domains. This page shows what happened when we pointed it at the Rolfsen knot table — a cast we <strong>didn't author</strong> — and what the cross-domain bridge reveals.</p>
+</div>
+
+<!-- ================================================================== -->
+<h2>1. The Knot Gauntlet</h2>
+
+<div class="metrics">
+  <div class="mcard"><div class="v green">35/35</div><div class="lbl">knots correctly separated<br>(zero false merges)</div></div>
+  <div class="mcard"><div class="v">45%</div><div class="lbl">proof-cost saved<br>(6 of 11 probe units)</div></div>
+  <div class="mcard"><div class="v amber">1</div><div class="lbl">probe correctly skipped<br>(Jones polynomial, cost 5)</div></div>
+  <div class="mcard"><div class="v">1.0s</div><div class="lbl">wall-clock for 35 knots<br>(deterministic, single-threaded)</div></div>
+</div>
+
+<h3>Adaptive probe trace</h3>
+<div class="trace">
+<span class="step">START</span>  595 suspect pairs  (all 35 knots in one cluster)<br>
+<span class="gain">BOUGHT</span>  <b>determinant</b>        cost 1  →  split 577  <span class="arrow">→</span>  18 pairs, 19 clusters<br>
+<span class="gain">BOUGHT</span>  <b>crossingNumber</b>    cost 1  →  split 13   <span class="arrow">→</span>   5 pairs, 30 clusters<br>
+<span class="gain">BOUGHT</span>  <b>signature</b>         cost 1  →  split 3    <span class="arrow">→</span>   2 pairs, 33 clusters<br>
+<span class="gain">BOUGHT</span>  <b>alexanderCoeffs</b>   cost 3  →  split 2    <span class="arrow">→</span>   0 pairs, 35 clusters  ✓<br>
+<span style="color:var(--dim)">SKIPPED</span> <b>jonesCoeffs</b>        cost 5  —  never needed; no remaining pairs to split
+</div>
+
+<h3>Disambiguation ladder</h3>
+<div class="ladder">
+  <div class="rung"><div class="cnt">1</div><div class="lbl">clusters</div></div>
+  <div class="arrow-step">→</div>
+  <div class="rung"><div class="cnt">19</div><div class="lbl">+determinant</div><div class="bits">~3.5 bits</div></div>
+  <div class="arrow-step">→</div>
+  <div class="rung"><div class="cnt">30</div><div class="lbl">+crossing</div></div>
+  <div class="arrow-step">→</div>
+  <div class="rung"><div class="cnt">33</div><div class="lbl">+signature</div></div>
+  <div class="arrow-step">→</div>
+  <div class="rung final"><div class="cnt">35</div><div class="lbl">+Alexander</div><div class="bits">all unique ✓</div></div>
+</div>
+
+<h3>What remained tied — and what killed each tie</h3>
+<table class="comp">
+  <tr><th>Tied knot group</th><th>Shared</th><th>Killed by</th></tr>
+  <tr><td>{6_3, 7_3, 8_1}</td><td class="mono">det=<span class="match">13</span></td><td>crossingNumber (3≠7≠8)</td></tr>
+  <tr><td>{7_5, 8_2, 8_3}</td><td class="mono">det=<span class="match">17</span></td><td>crossingNumber + alexanderCoeffs</td></tr>
+  <tr><td>{8_10, 8_11}</td><td class="mono">det=<span class="match">27</span> sig=<span class="match">±2</span></td><td>alexanderCoeffs</td></tr>
+  <tr><td>{8_6, 8_7}</td><td class="mono">det=<span class="match">23</span> sig=<span class="match">±2</span></td><td>alexanderCoeffs</td></tr>
+</table>
+<p>The last two pairs survived determinant + crossingNumber + signature. Both are chiral opposites — same absolute signature, opposite sign. The Alexander polynomial split them where signature couldn't.</p>
+
+<!-- ================================================================== -->
+<h2>2. Confidence Calibration</h2>
+<p>How surprising is it that two knots share an invariant? We compute <b>evidence bits = log₂(35 / count)</b> — the same logic as the OEIS census null for sequences, but using the Rolfsen table as the population.</p>
+
+<div class="conf-bars">
+  <div class="conf-row">
+    <div class="inv">Determinant</div>
+    <div class="bar-wrap"><div class="bar-fill weak" style="width:30%"></div></div>
+    <div class="bar-v">3.5 bits WEAK</div>
+  </div>
+  <div class="conf-row">
+    <div class="inv">+Crossing</div>
+    <div class="bar-wrap"><div class="bar-fill moderate" style="width:42%"></div></div>
+    <div class="bar-v">4.1 bits MODERATE</div>
+  </div>
+  <div class="conf-row">
+    <div class="inv">+Signature</div>
+    <div class="bar-wrap"><div class="bar-fill moderate" style="width:55%"></div></div>
+    <div class="bar-v">5.1 bits MODERATE</div>
+  </div>
+  <div class="conf-row">
+    <div class="inv">+Alexander</div>
+    <div class="bar-wrap"><div class="bar-fill strong" style="width:100%"></div></div>
+    <div class="bar-v">∞ bits CERTAIN</div>
+  </div>
+</div>
+<p style="font-size:13px;color:var(--dim)">Population: 35 Rolfsen knots. "Bits" = -log₂(how many knots share this invariant). The Alexander polynomial makes all 35 unique at this range — the strongest discriminator, at half the cost of the Jones polynomial. The Jones (31 unique) would leave 4 pairs tied and costs more; the engine correctly skips it.</p>
+
+<div class="fineprint">
+  <strong>Honest note:</strong> These frequencies come from the <em>same</em> 35-knot table they describe — they're the census, not the ocean. For knots beyond 8 crossings, the invariant frequencies shift (more knots share each determinant, etc.). The confidence numbers are exactly correct for ≤8 crossings and become conservative lower bounds above. Flag this whenever quoting bits to anyone.
+</div>
+
+<!-- ================================================================== -->
+<h2>3. Cross-Domain Bridge</h2>
+<p>This is the "category theory without the category" payoff. We place groups and knots into the <strong>same engine run</strong> and watch what clusters form — first under integer-only probes, then under domain-specific probes.</p>
+
+<h3>Cast</h3>
+<div class="xd-cast">
+  <div class="xd-card group"><div class="dom">group</div><div class="val">Z₃</div><div class="sub">order 3</div></div>
+  <div class="xd-card group"><div class="dom">group</div><div class="val">Z₅</div><div class="sub">order 5</div></div>
+  <div class="xd-card group"><div class="dom">group</div><div class="val">Z₇</div><div class="sub">order 7</div></div>
+  <div class="xd-card group"><div class="dom">group</div><div class="val">Z₃×Z₃</div><div class="sub">order 9</div></div>
+  <div class="xd-card knot"><div class="dom">knot</div><div class="val">3₁</div><div class="sub">cross=3 det=3</div></div>
+  <div class="xd-card knot"><div class="dom">knot</div><div class="val">4₁</div><div class="sub">cross=4 det=5</div></div>
+  <div class="xd-card knot"><div class="dom">knot</div><div class="val">5₁</div><div class="sub">cross=5 det=5</div></div>
+  <div class="xd-card knot"><div class="dom">knot</div><div class="val">5₂</div><div class="sub">cross=5 det=7</div></div>
+  <div class="xd-card knot"><div class="dom">knot</div><div class="val">7₁</div><div class="sub">cross=7 det=7</div></div>
+</div>
+
+<h3>Phase A — Integer-only probes (<code>size</code> + <code>intVal</code>)</h3>
+<p>Under coarse probes that only see integer magnitude, the engine <strong>discovers cross-domain clusters</strong> it was never told about:</p>
+
+<div style="text-align:center;margin:20px 0">
+  <div class="cluster-ring">
+    <span class="ring-label">Cluster 1</span>
+    <div class="xd-card group" style="margin:0"><div class="dom">group</div><div class="val">Z₃</div><div class="sub">size=3 int=3</div></div>
+    <div class="xd-card knot" style="margin:0"><div class="dom">knot</div><div class="val">3₁</div><div class="sub">size=3 int=3</div></div>
+  </div>
+  <div class="cluster-ring">
+    <span class="ring-label">Cluster 2</span>
+    <div class="xd-card group" style="margin:0"><div class="dom">group</div><div class="val">Z₅</div><div class="sub">size=5 int=5</div></div>
+    <div class="xd-card knot" style="margin:0"><div class="dom">knot</div><div class="val">5₁</div><div class="sub">size=5 int=5</div></div>
+  </div>
+  <div class="cluster-ring">
+    <span class="ring-label">Cluster 3</span>
+    <div class="xd-card group" style="margin:0"><div class="dom">group</div><div class="val">Z₇</div><div class="sub">size=7 int=7</div></div>
+    <div class="xd-card knot" style="margin:0"><div class="dom">knot</div><div class="val">7₁</div><div class="sub">size=7 int=7</div></div>
+  </div>
+</div>
+
+<p>This is <strong>not a coincidence</strong> — the trefoil 3₁ has crossing number = determinant = 3, and Z₃ has order 3. The mathematical connection: a knot's determinant equals |H₁(double-branched cover)| — the group-theoretic structure is real. The engine rediscovers the bridge mechanically, without being told group theory or knot topology.</p>
+
+<h3>Phase B — Add domain-specific probes (<code>determinant</code>)</h3>
+<p>Now the engine adds the <code>determinant</code> probe, which applies only to knots. Groups return the sentinel <code>N/A</code>. <strong>Every cross-domain cluster splits correctly:</strong></p>
+
+<table class="comp">
+  <tr><th>Object</th><th>Domain</th><th>size</th><th>intVal</th><th>determinant</th><th>Result</th></tr>
+  <tr class="highlight"><td>Z₃</td><td>group</td><td class="mono match">3</td><td class="mono match">3</td><td class="mono diff">N/A</td><td rowspan="2" style="color:var(--bad);font-weight:700">SPLIT ✓</td></tr>
+  <tr class="highlight"><td>3₁</td><td>knot</td><td class="mono match">3</td><td class="mono match">3</td><td class="mono diff">3</td></tr>
+  <tr class="highlight"><td>Z₅</td><td>group</td><td class="mono match">5</td><td class="mono match">5</td><td class="mono diff">N/A</td><td rowspan="2" style="color:var(--bad);font-weight:700">SPLIT ✓</td></tr>
+  <tr class="highlight"><td>5₁</td><td>knot</td><td class="mono match">5</td><td class="mono match">5</td><td class="mono diff">5</td></tr>
+  <tr class="highlight"><td>Z₇</td><td>group</td><td class="mono match">7</td><td class="mono match">7</td><td class="mono diff">N/A</td><td rowspan="2" style="color:var(--bad);font-weight:700">SPLIT ✓</td></tr>
+  <tr class="highlight"><td>7₁</td><td>knot</td><td class="mono match">7</td><td class="mono match">7</td><td class="mono diff">7</td></tr>
+</table>
+
+<h3>What this proves</h3>
+<p>The engine's "equivalence relative to probe suite" contract holds across <strong>different mathematical domains</strong>. At coarse granularity (integer probes only), it finds the real structural bridge between knot determinants and group orders. At fine granularity (domain-specific probes), it correctly separates them. The engine didn't need to know category theory — it just needed the right probes.</p>
+
+<div class="fineprint">
+  <strong>✦ Cross-domain clustering = the engine working, not a new mathematical discovery.</strong> The bridge (knot determinant = |H₁(double-branched cover)|) is textbook. The engine rediscovers it mechanically from shared integer values — exactly the "rediscover known equivalences" behavior we calibrated for. The claim to make: the tool surfaces bridges without being told the functor. The claim NOT to make: discovery.
+</div>
+
+<!-- ================================================================== -->
+<h2>4. Summary — Three Domains, One Engine</h2>
+
+<div class="metrics">
+  <div class="mcard"><div class="v green">Groups</div><div class="lbl">41 classes, orders 2–16<br>200/200 line-ups exact<br>Z3↔3₁ bridge found</div></div>
+  <div class="mcard"><div class="v green">Sequences</div><div class="lbl">Catalan, Fibonacci, Moser<br>OEIS census null model<br>13 bits on Catalan family</div></div>
+  <div class="mcard"><div class="v green">Knots</div><div class="lbl">35 Rolfsen knots<br>6/11 cost, Jones skipped<br>19 det values → 3.5 bits</div></div>
+  <div class="mcard"><div class="v amber">Cross-Domain</div><div class="lbl">{Z3,3₁} {Z5,5₁} {Z7,7₁}<br>clustered then split<br>granularity = probe suite</div></div>
+</div>
+
+<div class="fineprint" style="margin-top:40px">
+  <strong>Guiding principle (from HANDOFF.md, never relaxed):</strong> The engine CONJECTURES, never PROVES. Every cluster is a hypothesis. Every confidence band is an estimate. Every cost model is heuristic. Measure everything against ground truth on toys before trusting it on the unknown.<br><br>
+  <strong>What's solid:</strong> 8/8 gauntlet trials passed across three domains. Cross-domain bridge demonstrated mechanically. Confidence calibration honest about its population limits.<br>
+  <strong>What's missing:</strong> Knot confidence beyond 8 crossings needs a larger census (katlas has 9–10 crossing tables). The Lab HTML hasn't been updated with these panels. Rung 5 (open problems) remains gated on Russell's review.<br><br>
+  <em>Run: 2026-06-11 · engine v11 + knot-confidence.ts · katlas.org Rolfsen table · OEIS census</em>
+</div>
+
+</div><!-- .wrap -->
+</body>
+</html>

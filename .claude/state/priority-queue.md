@@ -6,15 +6,16 @@ North star: equivalence engine → reliable Rung 4 at scale → Rung 5 (gated on
 ## In-flight (finish first)
 (none — queue drained 2026-06-11 day session; all four items shipped to local main)
 
+## In-flight
+1. **Auto-ingest beyond groups: knot tables** [risk M · impact H] — the remaining ladder
+   objection is "constructors/probes are still yours." STEP 1 (de-risk, started): probe
+   whether KnotInfo / Knot Atlas serve machine-readable invariant tables; the build plan
+   forks on the answer (ingest real tables vs compute invariants from DT codes).
+
 ## Up next (ranked: DE-RISK first, then MAX IMPACT)
-1. **Wire oeisBits into the v3 confidence path** [risk L · impact M] — sequence clusters
-   use the census null when a row exists, fall back to uniform + say so offline (v8 has
-   the formula and the fetched counts).
-2. **Auto-ingest beyond groups: knot tables** [risk M · impact H] — the remaining ladder
-   objection is "constructors/probes are still yours." Rolfsen/KnotInfo-style invariant
-   tables (crossing number, determinant, Jones coefficients) as a cast we didn't author.
-3. **Order 27 / order 64 walls** [risk M · impact M] — known pairs that tie on everything
-   we own incl. abelianization; the next honest-fail-then-stronger-probe cycle.
+2. **Order 27 / order 64 walls** [risk M · impact M] — known pairs that tie on everything
+   we own incl. abelianization; the next honest-fail-then-stronger-probe cycle. Note:
+   order 24 alone has 15 classes (SL(2,3), S4...) — real constructor work, own session.
 
 ## Done this session
 - Lab HTML (entry 1) · cross-domain v2 (entry 2) · confidence v3 (entry 3)
@@ -26,6 +27,8 @@ North star: equivalence engine → reliable Rung 4 at scale → Rung 5 (gated on
 - **Lab HTML scoreboard synced: G5+G6 cards, fine print now 7/7 with surviving objections**
 - **v8 OEIS census null (entry 8): ×89 odds inversion vs naive null, Moser bait priced;**
   **live counts fetched 2026-06-11, flagged in-source; merged to local main**
+- **v9 census-driven confidence (entry 9): data-file null + resumable fetcher + gap-file**
+  **loop, observed-evidence pricing; 2-pass run closed 0-fallback; merged to local main**
 
 ## Blocked on Russell (skip until unblocked)
 - Rung 5 (open problems) — standing guardrail: gated on his review of gauntlet results.
